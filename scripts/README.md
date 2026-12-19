@@ -237,8 +237,16 @@ node scripts/push.js -m "訊息"   # 不跑檢查，直接提交推送
 | 腳本 | 說明 |
 | :--- | :--- |
 | `rankings/main.py` | 從 TMDB 補齊清單資料與海報（需在根目錄 `.env` 設定 `TMDB_API_KEY`） |
-| `rankings/score_adjuster.py` | 以 Elo 兩兩比對調整電影分數（視窗介面，進度存在 `rankings/progress.json`） |
+| `rankings/score_adjuster.py` | 以 Elo 兩兩比對調整電影分數（視窗介面，可選左、右或「差不多」，也可以只比前幾名）。進度存在 `rankings/progress.json`，每場勝負另外記在 `rankings/matches.jsonl` |
 | `rankings/year.py` | 補齊 `movies.js` 的年份 |
+
+「只比前幾名」填 50，就只抽前 50 名，加上分數比第 50 名低 0.3 分以內的片（待定位的可能擠進前 50 名，其餘只當對手）。前 50 名每部都比滿 30 場就會顯示可以停，畫面上的「建議再比約 N 場」是估計值。設定存在 `progress.json` 的 `focus_top`，留空就是全部都比。
+
+`matches.jsonl` 是只往後加的流水帳，一行一筆，日後要換計分公式或驗證準確性時用它重算：
+
+* `type: "match"`：一場比對。`result` 是 `a` 的得分（1 勝、0 負、0.5 差不多），`elo`／`games` 是雙方賽前的數值。
+* `type: "undo"`：取消它前面最近一場還沒被取消的比對。
+* `source: "git"`：2026-12-19 從 `progress.json` 的 git 歷史反推回來的舊比對，只知道發生在哪兩次提交之間，所以 `time` 是日期區間；無法唯一確定的場次沒有收錄。
 
 ### 其他手動工具（Python）
 

@@ -1,5 +1,35 @@
 [
   {
+    "artist": "9m88",
+    "album": "9m88 Radio",
+    "filename": "9m88 - 9m88 Radio.jpg"
+  },
+  {
+    "artist": "9m88",
+    "album": "Sent",
+    "filename": "9m88 - Sent.jpg"
+  },
+  {
+    "artist": "9m88",
+    "album": "This Temporary Ensemble",
+    "filename": "9m88 - This Temporary Ensemble.jpg"
+  },
+  {
+    "artist": "9m88",
+    "album": "This Temporary Ensemble Vol. 2",
+    "filename": "9m88 - This Temporary Ensemble Vol. 2.jpg"
+  },
+  {
+    "artist": "9m88",
+    "album": "你朝我的方向走來",
+    "filename": "9m88 - 你朝我的方向走來.jpg"
+  },
+  {
+    "artist": "9m88",
+    "album": "平庸之上 Beyond Mediocrity",
+    "filename": "9m88 - 平庸之上 Beyond Mediocrity.jpg"
+  },
+  {
     "artist": "ABBA",
     "album": "The ABBA Collection",
     "filename": "ABBA - The ABBA Collection.jpg"
@@ -181,6 +211,11 @@
   },
   {
     "artist": "Imagine Dragons",
+    "album": "Mercury – Act 2",
+    "filename": "Imagine Dragons - Mercury – Act 2.jpg"
+  },
+  {
+    "artist": "Imagine Dragons",
     "album": "Night Visions",
     "filename": "Imagine Dragons - Night Visions.jpg"
   },
@@ -198,6 +233,16 @@
     "artist": "Lang Lang",
     "album": "Lang Lang: The Best & Rarities",
     "filename": "Lang Lang - Lang Lang_ The Best & Rarities.jpg"
+  },
+  {
+    "artist": "Leo王",
+    "album": "無病呻吟有情抒情 Wu Bing Singing, Yo Chin Soothing",
+    "filename": "Leo王 - 無病呻吟有情抒情 Wu Bing Singing, Yo Chin Soothing.jpg"
+  },
+  {
+    "artist": "Leo王",
+    "album": "藝術家脾氣",
+    "filename": "Leo王 - 藝術家脾氣.jpg"
   },
   {
     "artist": "Lily Allen",
@@ -486,8 +531,8 @@
   },
   {
     "artist": "ittibitti, Anna Graceman",
-    "album": "Single",
-    "filename": "ittibitti, Anna Graceman - Single.jpg"
+    "album": "Made You Look",
+    "filename": "ittibitti, Anna Graceman - Made You Look.jpg"
   },
   {
     "artist": "milet",
@@ -548,6 +593,26 @@
     "artist": "吳克群",
     "album": "將軍令",
     "filename": "吳克群 - 將軍令.jpg"
+  },
+  {
+    "artist": "吳卓源",
+    "album": "1_28",
+    "filename": "吳卓源 - 1_28.jpg"
+  },
+  {
+    "artist": "吳卓源",
+    "album": "5 am",
+    "filename": "吳卓源 - 5 am.jpg"
+  },
+  {
+    "artist": "吳卓源",
+    "album": "5 pm",
+    "filename": "吳卓源 - 5 pm.jpg"
+  },
+  {
+    "artist": "吳卓源",
+    "album": "七十億分之一加一",
+    "filename": "吳卓源 - 七十億分之一加一.jpg"
   },
   {
     "artist": "呂士軒",
@@ -753,6 +818,11 @@
     "artist": "梁詠琪",
     "album": "給自己的情歌",
     "filename": "梁詠琪 - 給自己的情歌.jpg"
+  },
+  {
+    "artist": "楊乃文 Naiwen Yang",
+    "album": "Flow",
+    "filename": "楊乃文 Naiwen Yang - Flow.jpg"
   },
   {
     "artist": "楊宗緯",
@@ -996,8 +1066,8 @@
   },
   {
     "artist": "蛋堡",
-    "album": "Single",
-    "filename": "蛋堡 - Single.jpg"
+    "album": "K21 Cypher：饒舌歌",
+    "filename": "蛋堡 - K21 Cypher：饒舌歌.jpg"
   },
   {
     "artist": "蛋堡",

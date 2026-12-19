@@ -7,12 +7,16 @@ import math
 import time
 import statistics
 from collections import deque
+from datetime import datetime
 import tkinter as tk
 from tkinter import messagebox
 
 # 設定檔（以腳本所在資料夾為基準，從任何位置執行都找得到檔案）
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROGRESS_FILE = os.path.join(BASE_DIR, 'progress.json')
+# 每場比對的流水帳（一行一筆 JSON，只往後加、不改寫）。progress.json 只有最後的 Elo，
+# 之後要換公式重算、或驗證分數準不準，都要靠這份紀錄
+MATCH_LOG = os.path.join(BASE_DIR, 'matches.jsonl')
 DATA_DIR = os.path.normpath(os.path.join(BASE_DIR, '..', '..', 'src', 'data'))
 INPUT_JS = os.path.join(DATA_DIR, 'movies.js')
 OUTPUT_JS = INPUT_JS
@@ -38,11 +42,20 @@ K_MAX, K_MIN, K_HALF_LIFE = 32, 8, 10
 # 新加入的電影前幾場會優先被排出來比對，盡快找到自己的位置
 NEW_MOVIE_GAMES = 8
 
+# handle_choice 的「差不多」選項（左邊勝 = 1、右邊勝 = 2）
+TIE = 0
+
 # 避免短時間內重複出現相同對戰組合的記憶長度
 RECENT_PAIRS_LIMIT = 20
 
 # 鄰近對決的視窗大小（依 Elo 排名前後各幾部）
 WINDOW_SIZE = 6
+
+# 「只比前幾名」：前 N 名的片都比滿這個場數就可以停。
+# 試跑顯示這時排名已經拿到約八成可能的進步；K 值也剛好降到最低，之後一場只會讓分數動約 0.02 分
+FOCUS_GAMES = 30
+# 分數比第 N 名低這麼多以內的片也會上場：待定位的可能擠進前 N 名，其餘只當對手
+FOCUS_MARGIN = 0.3
 
 # 兩部都顯示 9.5（或都顯示 5.9）的對決被抽中的相對權重：
 # 這種對決大多不會改變畫面分數，但能排出同分片的先後、也讓偏弱的 9.5 有機會掉回 9.4，所以降低機率而不完全禁止
@@ -64,6 +77,7 @@ COLOR_TEXT = "#212529"
 COLOR_SUBTEXT = "#6C757D"
 COLOR_VS = "#ADB5BD"
 COLOR_ERROR = "#D9480F"
+COLOR_DONE = "#2B8A3E"
 
 
 def clamp_elo(elo):
@@ -77,6 +91,11 @@ def k_factor(games):
 def norm_title(title):
     """比對用的片名：去掉前後空白，之後手動修掉 movies.js 片名的空白也不會被當成新片"""
     return str(title).strip()
+
+
+def now_iso():
+    """含時區的本地時間，精確到秒，例如 2026-12-19T22:10:05+08:00"""
+    return datetime.now().astimezone().isoformat(timespec='seconds')
 
 
 def atomic_write_text(file_path, content):
@@ -296,15 +315,17 @@ class MovieSorterApp:
         if self.mode == "gui" and self.root:
             self.root.title("電影二選一評分系統")
             self.root.geometry("680x480")
-            self.root.minsize(580, 420)
+            self.root.minsize(610, 420)
             self.root.configure(bg=COLOR_BG)
             self.root.protocol("WM_DELETE_WINDOW", self.on_window_close)
 
         self.movies = []
         self.match_count = 0
+        self.focus_top = None     # 只比前幾名（None = 全部都比）
         self.categories = []
         self.recent_pairs = deque(maxlen=RECENT_PAIRS_LIMIT)
         self.history = deque(maxlen=50)  # 支援復原上一步 (Undo)
+        self.pending_log = []     # 還沒寫進 matches.jsonl 的紀錄
         self.m1 = None
         self.m2 = None
         self.dirty = False        # 有沒有尚未寫回 movies.js 的變更
@@ -389,6 +410,7 @@ class MovieSorterApp:
                     saved_movies = saved_data.get('movies', [])
                     self.match_count = saved_data.get('match_count', 0)
                     saved_dirty = bool(saved_data.get('dirty', False))
+                    self.focus_top = saved_data.get('focus_top')
                 else:
                     saved_movies = saved_data
 
@@ -400,9 +422,6 @@ class MovieSorterApp:
                             saved_by_full_key[(sm['category'], t)] = sm
             except Exception as e:
                 self.fatal(f"讀取進度檔 {PROGRESS_FILE} 失敗：{e}\n請檢查或移除損毀的 progress.json")
-
-        total_saved = sum(len(v) for v in saved_by_title.values())
-        est_games = round(2 * self.match_count / total_saved) if total_saved else 0
 
         # 沒填 score 的新片從現有分數的中位數起跳，而不是從 0（= 最底的 5.9）起跳
         scores = []
@@ -449,7 +468,8 @@ class MovieSorterApp:
                 manually_edited = differs_from_export and differs_from_elo
 
                 m['elo'] = base_elo if manually_edited else saved_elo
-                m['games'] = 0 if manually_edited else int(saved.get('games', est_games))
+                # 沒有場次紀錄就當 0 場；不可用平均值補，否則沒比過的片會被當成老片、不再優先上場
+                m['games'] = 0 if manually_edited else int(saved.get('games', 0))
             else:
                 m['elo'] = base_elo
                 m['games'] = 0
@@ -458,6 +478,9 @@ class MovieSorterApp:
             final_list.append(m)
 
         self.movies = final_list
+        # 進度檔裡的範圍無效（格式不對，或片數變少後已涵蓋全部）時，當作全部都比
+        if not isinstance(self.focus_top, int) or not 0 < self.focus_top < len(self.movies):
+            self.focus_top = None
         self.dirty = saved_dirty or missing_score or any(
             abs(self.get_display_score(m['elo']) - m['exported_score']) > 0.01 for m in self.movies
         )
@@ -473,11 +496,31 @@ class MovieSorterApp:
             self.root, text="", font=("Segoe UI", 10),
             bg=COLOR_BG, fg=COLOR_TEXT
         )
-        self.prog_label.pack(pady=(18, 4))
+        self.prog_label.pack(pady=(14, 4))
+
+        focus_frame = tk.Frame(self.root, bg=COLOR_BG)
+        focus_frame.pack(pady=(0, 6))
+        label_style = {"font": ("微軟正黑體", 10), "bg": COLOR_BG, "fg": COLOR_TEXT}
+        tk.Label(focus_frame, text="只比前", **label_style).pack(side="left")
+        self.focus_entry = tk.Entry(
+            focus_frame, width=5, justify="center", font=("微軟正黑體", 10), relief="flat",
+            highlightthickness=1, highlightbackground=COLOR_VS, highlightcolor=COLOR_PRIMARY
+        )
+        self.focus_entry.pack(side="left", padx=4)
+        self.focus_entry.bind("<Return>", lambda e: self.apply_focus_entry())
+        self.focus_entry.bind("<KP_Enter>", lambda e: self.apply_focus_entry())
+        tk.Label(focus_frame, text="名", **label_style).pack(side="left")
+        tk.Button(
+            focus_frame, text="套用", font=("微軟正黑體", 9), command=self.apply_focus_entry,
+            bg="#E9ECEF", fg=COLOR_TEXT, relief="flat", padx=8, pady=1, cursor="hand2"
+        ).pack(side="left", padx=(6, 10))
+        self.focus_label = tk.Label(focus_frame, text="", **label_style)
+        self.focus_label.pack(side="left")
 
         hint_label = tk.Label(
             self.root,
-            text="快捷鍵：[← / 1] 選左邊   [→ / 2] 選右邊   [Space / S] 換一組   [Z / BackSpace] 復原   [Esc] 儲存退出",
+            text="快捷鍵：[← / 1] 選左邊   [→ / 2] 選右邊   [↓ / 3] 差不多\n"
+                 "[Space / S] 換一組（沒看過或沒印象時用，不計分）   [Z / BackSpace] 復原   [Esc] 儲存退出",
             font=("微軟正黑體", 9), bg=COLOR_BG, fg=COLOR_SUBTEXT
         )
         hint_label.pack(pady=(0, 10))
@@ -493,10 +536,16 @@ class MovieSorterApp:
         )
         self.btn_left.pack(side="left", expand=True, fill="both", padx=10)
 
+        mid = tk.Frame(frame, bg=COLOR_BG)
+        mid.pack(side="left", padx=5)
         tk.Label(
-            frame, text="VS", font=("Segoe UI", 18, "italic bold"),
+            mid, text="VS", font=("Segoe UI", 18, "italic bold"),
             bg=COLOR_BG, fg=COLOR_VS
-        ).pack(side="left", padx=5)
+        ).pack(pady=(0, 10))
+        tk.Button(
+            mid, text="差不多\n(↓)", font=("微軟正黑體", 10), command=lambda: self.handle_choice(TIE),
+            bg="#E9ECEF", fg=COLOR_TEXT, relief="flat", padx=8, pady=6, cursor="hand2"
+        ).pack()
 
         self.btn_right = tk.Button(
             frame, text="", wraplength=220, font=("微軟正黑體", 13, "bold"),
@@ -525,25 +574,28 @@ class MovieSorterApp:
         tk.Button(btn_frame, text="💾 儲存並退出 (Esc)", command=self.save_and_quit, **primary_btn_style).pack(side="left", padx=6)
 
     def bind_shortcuts(self):
-        self.root.bind("<Left>", lambda e: self.handle_choice(1))
-        self.root.bind("1", lambda e: self.handle_choice(1))
-        self.root.bind("<KP_1>", lambda e: self.handle_choice(1))
+        shortcuts = [
+            (("<Left>", "1", "<KP_1>"), lambda: self.handle_choice(1)),
+            (("<Right>", "2", "<KP_2>"), lambda: self.handle_choice(2)),
+            (("<Down>", "3", "<KP_3>"), lambda: self.handle_choice(TIE)),
+            (("<space>", "s", "S"), self.skip_match),
+            (("z", "Z", "<BackSpace>", "<Control-z>"), self.undo_last_match),
+            # 只保留 Esc，避免單按 q 誤觸就存檔退出
+            (("<Escape>",), self.save_and_quit),
+        ]
+        for keys, action in shortcuts:
+            for key in keys:
+                self.root.bind(key, lambda e, action=action: self.on_shortcut(e, action))
+        # 點輸入框以外的地方就離開輸入框，快捷鍵才會恢復作用
+        self.root.bind("<Button-1>", lambda e: None if e.widget is self.focus_entry else self.root.focus_set())
 
-        self.root.bind("<Right>", lambda e: self.handle_choice(2))
-        self.root.bind("2", lambda e: self.handle_choice(2))
-        self.root.bind("<KP_2>", lambda e: self.handle_choice(2))
-
-        self.root.bind("<space>", lambda e: self.skip_match())
-        self.root.bind("s", lambda e: self.skip_match())
-        self.root.bind("S", lambda e: self.skip_match())
-
-        self.root.bind("z", lambda e: self.undo_last_match())
-        self.root.bind("Z", lambda e: self.undo_last_match())
-        self.root.bind("<BackSpace>", lambda e: self.undo_last_match())
-        self.root.bind("<Control-z>", lambda e: self.undo_last_match())
-
-        # 只保留 Esc，避免單按 q 誤觸就存檔退出
-        self.root.bind("<Escape>", lambda e: self.save_and_quit())
+    def on_shortcut(self, event, action):
+        """在「只比前幾名」的輸入框裡打字時不觸發快捷鍵（否則輸入 100 會被當成選左邊）；Esc 只離開輸入框"""
+        if event.widget is self.focus_entry:
+            if event.keysym == "Escape":
+                self.leave_focus_entry()
+            return
+        action()
 
     # ------------------------------------------------------------------
     # 關閉與儲存
@@ -605,36 +657,96 @@ class MovieSorterApp:
         sa, sb = self.get_display_score(a['elo']), self.get_display_score(b['elo'])
         return sa == sb and sa in (SCORE_MIN, SCORE_MAX)
 
-    def pick_first(self):
-        """新片（比不到 NEW_MOVIE_GAMES 場）優先上場；其餘依比對次數加權，比得少的較常被抽到"""
-        fresh = [m for m in self.movies if m['games'] < NEW_MOVIE_GAMES]
+    def set_focus_top(self, text):
+        """設定只比前幾名；空白 = 全部都比。成功回傳 None，看不懂時回傳錯誤訊息（設定不變）"""
+        text = text.strip()
+        if text:
+            try:
+                top = int(text)
+            except ValueError:
+                top = 0
+            if top < 1:
+                return "請填大於 0 的數字，例如 50"
+            # 填的名次涵蓋所有片時，就等於全部都比
+            self.focus_top = top if top < len(self.movies) else None
+        else:
+            self.focus_top = None
+        self.save_progress_safe()
+        return None
+
+    def focus_status(self):
+        """「只比前幾名」的說明文字"""
+        if not self.focus_top:
+            return "留空 = 全部都比"
+        left = self.focus_remaining()
+        if left:
+            return f"建議再比約 {left} 場就可以停"
+        return f"✅ 前 {self.focus_top} 名比夠了，可以停了"
+
+    def focus_goals(self):
+        """「只比前幾名」時會上場的片與各自要比滿的場數：[(電影, 場數), ...]，場數 0 = 只當對手；全部都比時為空"""
+        if not self.focus_top:
+            return []
+        ranked = sorted(self.movies, key=lambda m: m['elo'], reverse=True)
+        cutoff = ranked[self.focus_top - 1]['elo']
+        goals = []
+        for rank, m in enumerate(ranked, 1):
+            near = cutoff - m['elo'] <= FOCUS_MARGIN * ELO_MULTIPLIER
+            if rank <= self.focus_top:
+                goals.append((m, FOCUS_GAMES))
+            elif near and m['games'] < NEW_MOVIE_GAMES:
+                goals.append((m, NEW_MOVIE_GAMES))
+            elif near or rank <= self.focus_top + WINDOW_SIZE:
+                goals.append((m, 0))
+        return goals
+
+    def focus_remaining(self):
+        """估計還要比幾場，要比的片才會都比滿"""
+        lack = sum(max(0, goal - m['games']) for m, goal in self.focus_goals())
+        if not lack:
+            return 0
+        # 一場會讓兩部片各多 1 場，理想上比 lack / 2 場就夠；但對手不一定也缺場次，最後幾部片更是得各自補滿。
+        # 係數是拿實際資料試跑校準出來的
+        half = lack / 2
+        return max(1, round(half * 1.07 + min(half, 20)))
+
+    def pick_first(self, goals):
+        """待定位的片（比不到 NEW_MOVIE_GAMES 場）優先上場；其餘依比對次數加權，比得少的較常被抽到。
+        只比前幾名時，先從還沒比滿的片裡挑"""
+        pool = [m for m, goal in goals if m['games'] < goal] or [m for m, goal in goals if goal] or self.movies
+        fresh = [m for m in pool if m['games'] < NEW_MOVIE_GAMES]
         if fresh:
             fewest = min(m['games'] for m in fresh)
             return random.choice([m for m in fresh if m['games'] == fewest])
-        weights = [1 / (1 + m['games']) for m in self.movies]
-        return random.choices(self.movies, weights=weights)[0]
+        weights = [1 / (1 + m['games']) for m in pool]
+        return random.choices(pool, weights=weights)[0]
 
     def pair_key(self, a, b):
         return frozenset((self.movie_key(a), self.movie_key(b)))
 
     def pick_pair(self):
         """鄰近對決（Proximity Matchmaking）並避開近期已比過的重複組合"""
-        m1 = self.pick_first()
+        goals = self.focus_goals()
+        pool = [m for m, _ in goals] or self.movies
+        m1 = self.pick_first(goals)
 
         def is_fresh_pair(m):
             return m is not m1 and self.pair_key(m1, m) not in self.recent_pairs
 
         # 同 Elo 時隨機排列，避免同分片永遠只跟 movies.js 中相鄰（同分類）的片對決
-        sorted_movies = sorted(self.movies, key=lambda x: (x['elo'], random.random()))
+        sorted_movies = sorted(pool, key=lambda x: (x['elo'], random.random()))
         idx = next(i for i, m in enumerate(sorted_movies) if m is m1)
         window = sorted_movies[max(0, idx - WINDOW_SIZE): idx + WINDOW_SIZE + 1]
 
         candidates = [m for m in window if is_fresh_pair(m)]
+        # 對手優先挑也還沒比滿的片，兩部一起累積場次，才不會多比
+        unfinished = {id(m) for m, goal in goals if m['games'] < goal}
+        candidates = [m for m in candidates if id(m) in unfinished] or candidates
 
-        # 若視窗內都比過了，擴大找全體中 Elo 最接近且近期未對戰過的電影
+        # 若視窗內都比過了，擴大找範圍內 Elo 最接近且近期未對戰過的電影
         if not candidates:
-            others = [m for m in self.movies if is_fresh_pair(m)] \
-                     or [m for m in self.movies if m is not m1]
+            others = [m for m in pool if is_fresh_pair(m)] \
+                     or [m for m in pool if m is not m1]
             others.sort(key=lambda m: abs(m['elo'] - m1['elo']))
             candidates = others[:WINDOW_SIZE]
 
@@ -645,8 +757,23 @@ class MovieSorterApp:
     def format_card_text(self, movie):
         score = self.get_display_score(movie['elo'])
         games = movie.get('games', 0)
-        new_badge = " [新片]" if games < NEW_MOVIE_GAMES else ""
+        new_badge = " [待定位]" if games < NEW_MOVIE_GAMES else ""
         return f"{movie['title']}\n\n★ {score}\n({games} 場{new_badge})"
+
+    def apply_focus_entry(self):
+        """輸入框按 Enter 或「套用」：換成新的範圍並重新抽一組"""
+        error = self.set_focus_top(self.focus_entry.get())
+        if error:
+            self.focus_label.config(text=error, fg=COLOR_ERROR)
+            self.focus_entry.focus_set()
+            return
+        self.next_match()
+
+    def leave_focus_entry(self):
+        """離開輸入框，並把沒套用的內容改回目前的設定"""
+        self.focus_entry.delete(0, "end")
+        self.focus_entry.insert(0, str(self.focus_top or ""))
+        self.root.focus_set()
 
     def update_ui_labels(self):
         if self.mode != "gui":
@@ -659,13 +786,23 @@ class MovieSorterApp:
         self.btn_left.config(text=self.format_card_text(self.m1))
         self.btn_right.config(text=self.format_card_text(self.m2))
 
-        fresh_count = sum(1 for m in self.movies if m['games'] < NEW_MOVIE_GAMES)
-        fresh_info = f"  |  待定位新片: {fresh_count} 部" if fresh_count > 0 else ""
-        prog_text = f"已比對: {self.match_count} 次  |  建議目標: {self.target_matches} 次{fresh_info}"
+        prog_text = self.progress_text()
         if self.save_error:
             prog_text += "  |  ⚠️ 進度寫入失敗，下一場會自動重試"
         self.prog_label.config(text=prog_text, fg=COLOR_ERROR if self.save_error else COLOR_TEXT)
         self.btn_undo.config(state="normal" if self.history else "disabled")
+
+        done = bool(self.focus_top) and not self.focus_remaining()
+        self.focus_label.config(text=self.focus_status(), fg=COLOR_DONE if done else COLOR_TEXT)
+        self.leave_focus_entry()
+
+    def progress_text(self):
+        # 只比前幾名時，要比幾場看旁邊的建議，不顯示全部都比的目標
+        if self.focus_top:
+            return f"已比對: {self.match_count} 次"
+        fresh_count = sum(1 for m in self.movies if m['games'] < NEW_MOVIE_GAMES)
+        fresh_info = f"  |  待定位: {fresh_count} 部" if fresh_count > 0 else ""
+        return f"已比對: {self.match_count} 次  |  建議目標: {self.target_matches} 次{fresh_info}"
 
     def next_match(self):
         if len(self.movies) < 2:
@@ -685,6 +822,7 @@ class MovieSorterApp:
         self.next_match()
 
     def handle_choice(self, winner):
+        """winner：1 = 左邊勝、2 = 右邊勝、TIE = 差不多（Elo 的和局，兩邊各得 0.5 分）"""
         if not self.m1 or not self.m2:
             return
 
@@ -708,7 +846,17 @@ class MovieSorterApp:
         exp1 = 1 / (1 + 10 ** ((r2 - r1) / 400))
         exp2 = 1 - exp1
 
-        score1 = 1 if winner == 1 else 0
+        score1 = {1: 1, 2: 0, TIE: 0.5}[winner]
+        self.pending_log.append({
+            'type': 'match',
+            'time': now_iso(),
+            'a': norm_title(self.m1['title']),
+            'b': norm_title(self.m2['title']),
+            'result': score1,                 # a 的得分：1 勝、0 負、0.5 差不多
+            'elo': [round(r1, 2), round(r2, 2)],                  # 賽前 Elo
+            'games': [self.m1['games'], self.m2['games']],        # 賽前場次（0 = 這個 Elo 就是手動分數 × 200）
+            'cat': [self.m1['category'], self.m2['category']],
+        })
         self.m1['elo'] = clamp_elo(r1 + k1 * (score1 - exp1))
         self.m2['elo'] = clamp_elo(r2 + k2 * ((1 - score1) - exp2))
         self.m1['games'] += 1
@@ -744,6 +892,8 @@ class MovieSorterApp:
                 del self.recent_pairs[i]
                 break
 
+        # 流水帳只往後加：這一筆代表取消它前面最近一場還沒被取消的比對
+        self.pending_log.append({'type': 'undo', 'time': now_iso()})
         self.dirty = True
         self.save_progress_safe()
         if self.mode == "gui":
@@ -752,13 +902,24 @@ class MovieSorterApp:
 
     def save_progress(self):
         payload = json.dumps(
-            {'movies': self.movies, 'match_count': self.match_count, 'dirty': self.dirty},
+            {'movies': self.movies, 'match_count': self.match_count, 'dirty': self.dirty,
+             'focus_top': self.focus_top},
             ensure_ascii=False, indent=2
         )
         atomic_write_text(PROGRESS_FILE, payload)
+        self.flush_log()
+
+    def flush_log(self):
+        """把還沒寫入的紀錄附加到 matches.jsonl；失敗時紀錄留在記憶體，下次存檔再一併寫入"""
+        if not self.pending_log:
+            return
+        lines = ''.join(json.dumps(rec, ensure_ascii=False) + '\n' for rec in self.pending_log)
+        with open(MATCH_LOG, 'a', encoding='utf-8', newline='\n') as f:
+            f.write(lines)
+        self.pending_log.clear()
 
     def save_progress_safe(self):
-        """寫入 progress.json；失敗時不中斷操作，只記下錯誤並提示（下次存檔會再寫入完整狀態）"""
+        """寫入 progress.json 與 matches.jsonl；失敗時不中斷操作，只記下錯誤並提示（下次存檔會再寫入完整狀態）"""
         try:
             self.save_progress()
             self.save_error = None
@@ -842,7 +1003,7 @@ class MovieSorterApp:
     def run_cli(self):
         print("\n" + "=" * 55)
         print(" 電影二選一評分系統 (Terminal 模式)")
-        print(" 指令: [1/2] 選擇勝者 | [S] 換一組 | [Z] 復原 | [Q] 儲存退出")
+        print(" 指令: [1/2] 選擇勝者 | [3] 差不多 | [S] 換一組 | [Z] 復原 | [T] 只比前幾名 | [Q] 儲存退出")
         print("=" * 55)
 
         if len(self.movies) < 2:
@@ -855,16 +1016,20 @@ class MovieSorterApp:
                 s1 = self.get_display_score(self.m1['elo'])
                 s2 = self.get_display_score(self.m2['elo'])
 
-                print(f"\n[已比對: {self.match_count} 次 | 建議目標: {self.target_matches} 次]")
+                focus_info = f"  |  只比前 {self.focus_top} 名：{self.focus_status()}" if self.focus_top else ""
+                print(f"\n[{self.progress_text()}{focus_info}]")
                 print(f" 1. {self.m1['title']} (★ {s1} | {self.m1['games']} 場)")
                 print(f" 2. {self.m2['title']} (★ {s2} | {self.m2['games']} 場)")
 
-                choice = input("請選擇 (1/2/S/Z/Q): ").strip().lower()
+                choice = input("請選擇 (1/2/3/S/Z/T/Q): ").strip().lower()
                 if choice == '1':
                     self.handle_choice(1)
                     self.next_match()
                 elif choice == '2':
                     self.handle_choice(2)
+                    self.next_match()
+                elif choice == '3':
+                    self.handle_choice(TIE)
                     self.next_match()
                 elif choice == 's':
                     self.skip_match()
@@ -873,12 +1038,18 @@ class MovieSorterApp:
                         print("↩ 已復原上一場比對。")
                     else:
                         print("⚠️ 目前沒有可復原的紀錄。")
+                elif choice == 't':
+                    error = self.set_focus_top(input("只比前幾名？（例如 50，直接按 Enter = 全部都比）: "))
+                    if error:
+                        print(f"⚠️ {error}")
+                    else:
+                        self.next_match()
                 elif choice == 'q':
                     self.cli_save()
                     print("已退出系統。")
                     return
                 else:
-                    print("無效輸入，請輸入 1, 2, S(跳過), Z(復原) 或 Q(儲存退出)。")
+                    print("無效輸入，請輸入 1, 2, 3(差不多), S(跳過), Z(復原), T(只比前幾名) 或 Q(儲存退出)。")
         except (KeyboardInterrupt, EOFError):
             print("\n\n偵測到中斷，正在為您自動儲存目前進度並匯出...")
             self.cli_save()
