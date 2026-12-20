@@ -5,6 +5,7 @@ import rehypeKatex from 'rehype-katex';
 import autoMeta from './plugins/auto-meta.js';
 import wordCount from './plugins/word-count.js';
 import lazyImages from './plugins/lazy-images.js';
+import hideAnswers from './plugins/hide-answers.js';
 import {EASTER_EGG_RESTORE_SCRIPT} from './src/components/EasterEggs/constants.js';
 import {createBlogFeedFiles} from '@docusaurus/plugin-content-blog/lib/feed.js';
 
@@ -332,7 +333,8 @@ const config = {
         blogSidebarCount: 'ALL',
         archiveBasePath: 'archive',
         // 數學公式（$…$）只有貼文用到，docs 與 photoblog 沒掛；要在那邊寫公式時再加回去
-        remarkPlugins: [remarkMath],
+        // hideAnswers：frontmatter 有 hide_answers: true 的文章，把「A：」的答案先藏起來
+        remarkPlugins: [remarkMath, hideAnswers.remarkHideAnswers],
         beforeDefaultRemarkPlugins: [autoMeta.remarkAutoAlt, lazyImages.remarkLazyImages],
         rehypePlugins: [rehypeKatex],
         feedOptions: {

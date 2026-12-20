@@ -198,6 +198,52 @@ article img {
 }
 
 /* =========================================
+   5.5 問答：frontmatter 有 hide_answers: true 的文章（plugins/hide-answers.js）
+   答案先模糊，滑鼠移到該行、手機點一下或鍵盤 Tab 到才顯示
+   ========================================= */
+.markdown .qa {
+  margin-bottom: 1.1rem;
+}
+
+.markdown .qa p {
+  display: flex;
+  margin-bottom: 0;
+}
+
+.qa-label {
+  flex: none;
+  color: var(--ifm-color-primary);
+}
+
+.qa-text {
+  min-width: 0;
+}
+
+.qa-a {
+  cursor: pointer; /* iOS 要有 pointer，點一下才會觸發 :hover */
+  outline: none;
+}
+
+.qa-a > .qa-text {
+  filter: blur(6px);
+  transition: filter 0.3s;
+}
+
+.qa-a:is(:hover, :focus) > .qa-text {
+  filter: none;
+}
+
+.qa-a:focus-visible > .qa-label {
+  color: var(--ifm-font-color-base);
+}
+
+/* 「沒有冷笑話。」調淡 */
+.markdown > .qa-none {
+  font-size: 0.9rem;
+  color: var(--ifm-color-primary);
+}
+
+/* =========================================
    6. Markdown 標題樣式 - 經典底線劃分風 (Classic Underline)
    ========================================= */
 
