@@ -277,7 +277,7 @@ var DATA = {"imgs":["001.webp","002.png","003.webp","004.png","005.png","006.png
   function flash(txt) { status.textContent = txt; }
 
   // ---------- 內文：沒書就顯示規範解說當偽裝 ----------
-  HELP = '【操作】點框外任一處後按 ← → 翻 4 行；Enter 切換偽裝／書本；右上資料夾圖示載入 txt / epub；點「已儲存」存書籤\n\n';
+  HELP = '【操作】點框外任一處後按 ← → 翻一頁（依行數）；Enter 切換書本；右上資料夾圖示載入 txt / epub；點「已儲存」存書籤\n\n';
 
   function savePosNow() {
     if (disguised) return;
@@ -459,7 +459,7 @@ var DATA = {"imgs":["001.webp","002.png","003.webp","004.png","005.png","006.png
   });
 
   // Enter 偽裝切換（頁碼框內的 Enter 是跳頁；中文輸入法選字中的 Enter 不算）
-  // 在閱讀框內按 Enter 也是切換，不會插入換行；游標不在框內時 ← → 翻 4 行
+  // 在閱讀框內按 Enter 也是切換，不會插入換行；游標不在框內時 ← → 依框內行數翻一整頁
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && e.target !== pgIn) {
       e.preventDefault(); toggleDisguise(); return;
@@ -467,7 +467,11 @@ var DATA = {"imgs":["001.webp","002.png","003.webp","004.png","005.png","006.png
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     if (document.activeElement === memo || document.activeElement === pgIn) return;
     e.preventDefault();
-    memo.scrollTop += (e.key === 'ArrowRight' ? 1 : -1) * lineH() * 4;
+    // 一次翻整框：以框內實際可見行數為一頁，並對齊整行，不留殘行
+    var lh = lineH();
+    var n = Math.max(1, Math.round(memo.clientHeight / lh));
+    var cur = Math.round(memo.scrollTop / lh);
+    memo.scrollTop = (cur + (e.key === 'ArrowRight' ? n : -n)) * lh;
     savePos();
   });
 
