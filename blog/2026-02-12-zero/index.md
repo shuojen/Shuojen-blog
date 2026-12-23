@@ -1,6 +1,6 @@
 ---
 title: '我的英雄學院'
-tags: [anime, fun, shitpost]
+tags: [anime, fun, murmur]
 ---
 ![img](./004.jpg)
 ▲《我的英雄學院》第 30 話〈英雄殺手污點 VS 雄英學生！〉

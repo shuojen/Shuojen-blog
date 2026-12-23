@@ -1,6 +1,6 @@
 ---
 title: '無病呻吟'
-tags: [friend, shitpost, trip]
+tags: [friend, murmur, trip]
 ---
 ![img](./resized.jpg)
 

@@ -1,6 +1,6 @@
 ---
 title: '彌敦道'
-tags: ['shitpost']
+tags: ['murmur']
 date: 2026-09-28
 rss_date: '2026-09-28T21:19:42+08:00'
 ---

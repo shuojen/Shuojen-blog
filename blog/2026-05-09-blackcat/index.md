@@ -1,6 +1,6 @@
 ---
 title: '黑貓宅急便'
-tags: ['fun', 'shitpost']
+tags: ['fun', 'murmur']
 date: 2026-05-09
 rss_date: '2026-05-09T17:32:10+08:00'
 ---

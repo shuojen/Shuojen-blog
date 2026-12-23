@@ -1,6 +1,6 @@
 ---
 title: '平安夜'
-tags: [food, friend, shitpost]
+tags: [food, friend, murmur]
 ---
 ![img](./001.jpg)
 

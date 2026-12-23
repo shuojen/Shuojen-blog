@@ -1,6 +1,6 @@
 ---
 title: '無限循環'
-tags: ['life', 'shitpost']
+tags: ['life', 'murmur']
 date: 2026-11-07
 rss_date: '2026-11-07T13:40:49+08:00'
 ---

@@ -1,6 +1,6 @@
 ---
 title: '606 聚'
-tags: [friend, shitpost]
+tags: [friend, murmur]
 ---
 ![img](./001.jpg)
 

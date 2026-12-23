@@ -1,6 +1,6 @@
 ---
 title: '咒術迴戰'
-tags: [anime, fun, shitpost]
+tags: [anime, fun, murmur]
 ---
 ![img](./002.webp)
 ▲《咒術迴戰》第 49 話〈再一次〉

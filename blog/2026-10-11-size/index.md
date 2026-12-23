@@ -1,6 +1,6 @@
 ---
 title: '飲料大小'
-tags: ['life', 'shitpost']
+tags: ['life', 'murmur']
 date: 2026-10-11
 rss_date: '2026-10-11T21:50:26+08:00'
 ---

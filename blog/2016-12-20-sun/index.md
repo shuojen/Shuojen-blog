@@ -1,6 +1,6 @@
 ---
 title: '廢文'
-tags: [life, shitpost]
+tags: [life, murmur]
 ---
 適合跟小孩子尬腳踏車的艷陽下午。
 ![img](./001.jpg)

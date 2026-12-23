@@ -1,6 +1,6 @@
 ---
 title: '鋁'
-tags: ['shitpost', 'fun']
+tags: ['murmur', 'fun']
 date: 2026-05-30
 rss_date: '2026-05-30T11:48:59+08:00'
 ---

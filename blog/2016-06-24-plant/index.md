@@ -1,6 +1,6 @@
 ---
 title: '百里香'
-tags: [life, shitpost]
+tags: [life, murmur]
 ---
 ![img](./001.jpg)
 

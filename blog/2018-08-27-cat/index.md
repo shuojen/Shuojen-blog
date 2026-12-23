@@ -1,6 +1,6 @@
 ---
 title: '貓'
-tags: [cat, life, shitpost, trip]
+tags: [cat, life, murmur, trip]
 ---
 ![img](./001.jpg)
 

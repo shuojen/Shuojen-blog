@@ -1,6 +1,6 @@
 ---
 title: '環保悖論 2'
-tags: [fun, life, shitpost]
+tags: [fun, life, murmur]
 ---
 [〈環保悖論〉](/blog/2026/01/25/coke)的續集來了！
 
