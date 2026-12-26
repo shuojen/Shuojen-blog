@@ -2,7 +2,7 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Fri, 18 Dec 2026 10:44:32 +0800</dateCreated>
+    <dateCreated>Sat, 26 Dec 2026 19:40:01 +0800</dateCreated>
   </head>
   <body>
     <outline text="未分類"/>
@@ -158,6 +158,7 @@
       <outline text="Alice Hsu's Blog" type="rss" xmlUrl="https://alicehsu.blog/zh-tw/index.xml" htmlUrl="http://alicehsu.blog/zh-tw/" description="Recent content on Alice Hsu's Blog"/>
       <outline text="All posts | 所有貼文 on ttheng's microblog. | 侃侃而隨想極短文。" type="rss" xmlUrl="https://microblog.ttheng.com/index.xml" htmlUrl="https://microblog.ttheng.com/" description="Recent content in All posts | 所有貼文 on ttheng's microblog. | 侃侃而隨想極短文。"/>
       <outline text="BlogBlog.Club 部落部落俱樂部 Blog" type="rss" xmlUrl="https://blogblog.club/blog/rss.xml" htmlUrl="https://blogblog.club/blog" description="BlogBlog.Club 部落部落俱樂部 Blog"/>
+      <outline text="Connor的部落格" type="rss" xmlUrl="https://connorwu.com/feed.xml" htmlUrl="https://connorwu.com/"/>
       <outline text="Eddie‘s Blog" type="rss" xmlUrl="https://eddielv.com/index.xml" htmlUrl="https://eddielv.com" description="Recent content on EddieLv.com"/>
       <outline text="Eo's Blog" type="rss" xmlUrl="https://eoiiio.bearblog.dev/feed/" htmlUrl="https://eoiiio.bearblog.dev/" description="Eo的內心劇場&#13;&#10;\&#13;&#10;&#13;&#10;&#13;&#10;&lt;p align=&quot;center&quot;&gt;&#13;&#10;  &lt;img src=&quot;http://eooiio.github.io/images/20260418_220044.jpg&quot; alt=&quot;置中圖片&quot; width=&quot;600&quot; style=&quot;transform:rotate(0deg);&quot;&gt;&lt;/..."/>
       <outline text="Hi 我劉昕" type="rss" xmlUrl="https://shuaixin.cc/rss2.xml" htmlUrl="https://shuaixin.cc/" description="劉昕的部落格"/>

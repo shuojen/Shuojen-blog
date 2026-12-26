@@ -10,7 +10,7 @@ rss_date: '2026-07-19T22:01:56+08:00'
 {/* truncate */}
 
 <img src={require('./012.jpeg').default} width="600" alt="img" />
-▲官方玩梗最為致命
+▲官方玩哏最為致命
 
 ## PokeFit
 

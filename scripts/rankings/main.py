@@ -253,6 +253,16 @@ def search_tmdb_movies_candidates(title):
 # ==========================================
 # 核心邏輯處理函數（GUI 與終端機模式共用）
 # ==========================================
+# 影集的第一個標籤固定為地區
+SERIES_REGIONS = ["歐美", "韓劇", "日劇", "台劇"]
+
+
+def prepend_region_tag(region, tags):
+    """將地區放在標籤最前面，並移除使用者重複輸入的地區"""
+    rest = [t.strip() for t in re.split(r"[,，]", tags) if t.strip()]
+    return [region] + [t for t in rest if t != region]
+
+
 def save_worker_logic(
     data_type,
     target_var,
@@ -560,6 +570,9 @@ class AppGUI:
         self.entry_score = ttk.Entry(self.root, width=27)
         self.entry_score.place(x=120, y=150)
 
+        # 地區（僅影集模式顯示，與評分共用同一列；可自行輸入清單外的地區）
+        self.region_combobox = ttk.Combobox(self.root, values=SERIES_REGIONS, width=25)
+
         # 標籤
         ttk.Label(self.root, text="標籤(Tags)：").place(x=30, y=190)
         self.entry_tags = ttk.Entry(self.root, width=27)
@@ -575,6 +588,7 @@ class AppGUI:
 
     def on_mode_change(self, event):
         mode = self.mode_combobox.get()
+        self.region_combobox.place_forget()
         if mode == "電影模式 (Movie)":
             self.lbl_category.config(text="選擇類別：")
             self.category_combobox.config(
@@ -600,8 +614,13 @@ class AppGUI:
             self.lbl_category.config(text="選擇等級：")
             self.category_combobox.config(values=["SSS", "SS", "S", "A", "B"])
             self.category_combobox.current(0)
-            self.lbl_score.place_forget()
             self.entry_score.place_forget()
+            if mode == "影集模式 (Series)":
+                self.lbl_score.config(text="地區(必選)：")
+                self.lbl_score.place(x=30, y=150)
+                self.region_combobox.place(x=120, y=150)
+            else:
+                self.lbl_score.place_forget()
 
     def gui_interactive_choice(self, t_title, t_note, results):
         """在背景執行緒需要確認 TMDB 電影候選清單時，安全地在主執行緒彈出選擇視窗"""
@@ -704,6 +723,11 @@ class AppGUI:
             args = ("anime", "animeList", title, None, note, tier, tags)
         elif mode == "影集模式 (Series)":
             tier = self.category_combobox.get()
+            region = self.region_combobox.get().strip()
+            if not region:
+                messagebox.showwarning("警告", "請選擇影集地區！")
+                return
+            tags = prepend_region_tag(region, tags)
             args = ("series", "animeList", title, None, note, tier, tags)
         else:  # 拉麵模式 (Ramen)
             tier = self.category_combobox.get()
@@ -733,6 +757,7 @@ class AppGUI:
         self.entry_title.delete(0, tk.END)
         self.entry_score.delete(0, tk.END)
         self.entry_tags.delete(0, tk.END)
+        self.region_combobox.set("")
         self.text_note.delete("1.0", tk.END)
         self.btn_submit.config(text="寫入檔案", state=tk.NORMAL)
 
@@ -773,6 +798,19 @@ def run_terminal():
         if not note:
             print("警告: 心得不可為空！")
             continue
+
+        region = ""
+        if choice == "3":  # 影集：第一個標籤固定為地區
+            print("\n[選擇影集地區]")
+            for i, name in enumerate(SERIES_REGIONS, 1):
+                print(f"{i}. {name}")
+            while not region:
+                region = input(f"請輸入數字 (1-{len(SERIES_REGIONS)})，或直接輸入其他地區: ").strip()
+                if region.isdigit():
+                    idx = int(region)
+                    region = SERIES_REGIONS[idx - 1] if 1 <= idx <= len(SERIES_REGIONS) else ""
+                if not region:
+                    print("警告: 請選擇影集地區！")
 
         tags = input("請輸入標籤 (多個請用逗號隔開，可為空): ").strip()
 
@@ -816,6 +854,7 @@ def run_terminal():
                 args = ("anime", "animeList", title, None, note, tier, tags)
                 mode_str = "動漫模式"
             else:
+                tags = prepend_region_tag(region, tags)
                 args = ("series", "animeList", title, None, note, tier, tags)
                 mode_str = "影集模式"
 
