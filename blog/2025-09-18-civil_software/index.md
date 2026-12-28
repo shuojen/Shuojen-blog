@@ -27,7 +27,7 @@ tags: [linux, tool, work]
 
 # 作業系統支援程度
 
-| 公司 (Company) | 軟體 (Software) | Windows | macOS | Linux |
+| 公司（Company） | 軟體（Software） | Windows | macOS | Linux |
 | :--- | :--- | :---: | :---: | :---: |
 | **CSI** | ETABS | ✅ | ⚠️ | ❌ |
 | | SAP2000 | ✅ | ⚠️ | ❌ |

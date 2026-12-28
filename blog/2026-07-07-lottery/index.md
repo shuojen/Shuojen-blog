@@ -209,7 +209,7 @@ export const LottoSimulatorInline = () => {
       const numericBudget = parseInt(budget) || 0;
       // 限制不足 50 元的單注低預算輸入
       if (numericBudget > 0 && numericBudget < 50) {
-        alert(`❌ 餘額不足：大樂透每注為 50 元，您的預算 (${numericBudget} 元) 不足購買 1 注！`);
+        alert(`❌ 餘額不足：大樂透每注為 50 元，您的預算（${numericBudget} 元）不足購買 1 注！`);
         return;
       }
 
@@ -373,31 +373,31 @@ export const LottoSimulatorInline = () => {
                   <td style={{ padding: '10px', textAlign: 'right', border: '1px solid var(--ifm-border-color)', whiteSpace: 'nowrap' }}>{displayState.count.toLocaleString()} 注</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>總投注成本 (支出)</td>
+                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>總投注成本（支出）</td>
                   <td style={{ padding: '10px', textAlign: 'right', color: 'var(--ifm-color-danger)', fontWeight: 'bold', border: '1px solid var(--ifm-border-color)', whiteSpace: 'nowrap' }}>
                     -{displayState.totalSpent.toLocaleString()} 元
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>中獎總彩金 (收入)</td>
+                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>中獎總彩金（收入）</td>
                   <td style={{ padding: '10px', textAlign: 'right', color: 'var(--ifm-color-success)', fontWeight: 'bold', border: '1px solid var(--ifm-border-color)', whiteSpace: 'nowrap' }}>
                     +{displayState.totalWon.toLocaleString()} 元
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>中獎所得稅金 (支出)</td>
+                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>中獎所得稅金（支出）</td>
                   <td style={{ padding: '10px', textAlign: 'right', color: 'var(--ifm-color-danger)', fontWeight: 'bold', border: '1px solid var(--ifm-border-color)', whiteSpace: 'nowrap' }}>
                     -{displayState.totalTax.toLocaleString()} 元
                   </td>
                 </tr>
                 <tr style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', fontWeight: 'bold' }}>
-                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>淨損益 (Net Profit)</td>
+                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>淨損益（Net Profit）</td>
                   <td style={{ padding: '10px', textAlign: 'right', color: net > 0 ? 'var(--ifm-color-success)' : net < 0 ? 'var(--ifm-color-danger)' : 'inherit', border: '1px solid var(--ifm-border-color)', fontSize: '1.05em', whiteSpace: 'nowrap' }}>
                     {net > 0 ? '+' : ''}{net.toLocaleString()} 元
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>投資報酬率 (ROI)</td>
+                  <td style={{ padding: '10px', border: '1px solid var(--ifm-border-color)' }}>投資報酬率（ROI）</td>
                   <td style={{ padding: '10px', textAlign: 'right', fontWeight: 'bold', border: '1px solid var(--ifm-border-color)', color: parseFloat(roi) > 0 ? 'var(--ifm-color-success)' : parseFloat(roi) < 0 ? 'var(--ifm-color-danger)' : 'inherit', whiteSpace: 'nowrap' }}>
                     {roi} %
                   </td>
@@ -454,7 +454,7 @@ export const LottoSimulatorInline = () => {
 其實一直買直到中頭獎又剛好獨得的話，真的有機會賺錢的，可惜我沒有那麼多現金。想學《與龍共舞》的大陸雞買一張全餐也是可以，雖然穩賠，但是很帥。（可以請省港旗兵用打字機幫忙打一張就好）
 
 :::info
-本模擬器獎金參考[(第 115000067 期大樂透)](https://lotto.ctbcbank.com/result_all.htm#02), 並假設獎項皆為玩家獨得。單注中獎金額超過 5,000 元者，已自動扣除 20.4% 稅金（20% 扣繳稅額 + 0.4% 印花稅）。
+本模擬器獎金參考[（第 115000067 期大樂透）](https://lotto.ctbcbank.com/result_all.htm#02), 並假設獎項皆為玩家獨得。單注中獎金額超過 5,000 元者，已自動扣除 20.4% 稅金（20% 扣繳稅額 + 0.4% 印花稅）。
 :::
 
 <LottoSimulatorInline />

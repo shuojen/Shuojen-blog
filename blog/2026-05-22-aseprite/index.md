@@ -21,7 +21,7 @@ rss_date: '2026-05-22T21:26:55+08:00'
 
 >Aseprite started being open source since its very beginning in 2001, and we were happy with that until August 2016. Now you can still download its source code, compile it, and use it for your personal purposes. You can make commercial art/assets with it too. The only restriction in Aseprite EULA is that you cannot redistribute Aseprite to third parties.
 >
->*(Aseprite 自 2001 年面世以來便是開源的，我們一直對此感到很滿意，直到 2016 年 8 月。現在，你依然可以下載它的原始碼、自行編譯，並將其用於個人用途。你也可以用它來創作商業藝術作品或資產。Aseprite EULA（最終用戶授權協議）中唯一的限制，就是你不能將 Aseprite 重新分發給第三方。)*
+>*（Aseprite 自 2001 年面世以來便是開源的，我們一直對此感到很滿意，直到 2016 年 8 月。現在，你依然可以下載它的原始碼、自行編譯，並將其用於個人用途。你也可以用它來創作商業藝術作品或資產。Aseprite EULA（最終用戶授權協議）中唯一的限制，就是你不能將 Aseprite 重新分發給第三方。）*
 
 ## 如何達成自動編譯
 

@@ -42,6 +42,9 @@ K_MAX, K_MIN, K_HALF_LIFE = 32, 8, 10
 # 新加入的電影前幾場會優先被排出來比對，盡快找到自己的位置
 NEW_MOVIE_GAMES = 8
 
+# 快速模式：全部的片都比滿這個場數就可以停，先定出大概的排名
+QUICK_GAMES = 4
+
 # handle_choice 的「差不多」選項（左邊勝 = 1、右邊勝 = 2）
 TIE = 0
 
@@ -322,6 +325,7 @@ class MovieSorterApp:
         self.movies = []
         self.match_count = 0
         self.focus_top = None     # 只比前幾名（None = 全部都比）
+        self.quick = False        # 快速模式（開著時不看 focus_top，關掉後恢復原本的範圍）
         self.categories = []
         self.recent_pairs = deque(maxlen=RECENT_PAIRS_LIMIT)
         self.history = deque(maxlen=50)  # 支援復原上一步 (Undo)
@@ -411,6 +415,7 @@ class MovieSorterApp:
                     self.match_count = saved_data.get('match_count', 0)
                     saved_dirty = bool(saved_data.get('dirty', False))
                     self.focus_top = saved_data.get('focus_top')
+                    self.quick = saved_data.get('quick') is True
                 else:
                     saved_movies = saved_data
 
@@ -514,6 +519,11 @@ class MovieSorterApp:
             focus_frame, text="套用", font=("微軟正黑體", 9), command=self.apply_focus_entry,
             bg="#E9ECEF", fg=COLOR_TEXT, relief="flat", padx=8, pady=1, cursor="hand2"
         ).pack(side="left", padx=(6, 10))
+        self.btn_quick = tk.Button(
+            focus_frame, text=f"⚡ 每部先比 {QUICK_GAMES} 場", font=("微軟正黑體", 9), command=self.toggle_quick,
+            relief="flat", padx=8, pady=1, cursor="hand2"
+        )
+        self.btn_quick.pack(side="left", padx=(0, 10))
         self.focus_label = tk.Label(focus_frame, text="", **label_style)
         self.focus_label.pack(side="left")
 
@@ -671,20 +681,31 @@ class MovieSorterApp:
             self.focus_top = top if top < len(self.movies) else None
         else:
             self.focus_top = None
+        self.quick = False
         self.save_progress_safe()
         return None
 
+    def toggle_quick(self):
+        """開關快速模式並重新抽一組"""
+        self.quick = not self.quick
+        self.save_progress_safe()
+        self.next_match()
+
     def focus_status(self):
-        """「只比前幾名」的說明文字"""
-        if not self.focus_top:
+        """目前比對範圍（快速模式／只比前幾名）的說明文字"""
+        if not self.quick and not self.focus_top:
             return "留空 = 全部都比"
         left = self.focus_remaining()
+        if self.quick:
+            return f"再比約 {left} 場就可以停" if left else f"✅ 每部都滿 {QUICK_GAMES} 場，可以停了"
         if left:
             return f"建議再比約 {left} 場就可以停"
         return f"✅ 前 {self.focus_top} 名比夠了，可以停了"
 
     def focus_goals(self):
-        """「只比前幾名」時會上場的片與各自要比滿的場數：[(電影, 場數), ...]，場數 0 = 只當對手；全部都比時為空"""
+        """會上場的片與各自要比滿的場數：[(電影, 場數), ...]，場數 0 = 只當對手；沒有場數目標（全部都比）時為空"""
+        if self.quick:
+            return [(m, QUICK_GAMES) for m in self.movies]
         if not self.focus_top:
             return []
         ranked = sorted(self.movies, key=lambda m: m['elo'], reverse=True)
@@ -792,13 +813,14 @@ class MovieSorterApp:
         self.prog_label.config(text=prog_text, fg=COLOR_ERROR if self.save_error else COLOR_TEXT)
         self.btn_undo.config(state="normal" if self.history else "disabled")
 
-        done = bool(self.focus_top) and not self.focus_remaining()
+        self.btn_quick.config(bg=COLOR_PRIMARY if self.quick else "#E9ECEF", fg="white" if self.quick else COLOR_TEXT)
+        done = bool(self.quick or self.focus_top) and not self.focus_remaining()
         self.focus_label.config(text=self.focus_status(), fg=COLOR_DONE if done else COLOR_TEXT)
         self.leave_focus_entry()
 
     def progress_text(self):
-        # 只比前幾名時，要比幾場看旁邊的建議，不顯示全部都比的目標
-        if self.focus_top:
+        # 快速模式或只比前幾名時，要比幾場看旁邊的建議，不顯示全部都比的目標
+        if self.quick or self.focus_top:
             return f"已比對: {self.match_count} 次"
         fresh_count = sum(1 for m in self.movies if m['games'] < NEW_MOVIE_GAMES)
         fresh_info = f"  |  待定位: {fresh_count} 部" if fresh_count > 0 else ""
@@ -903,7 +925,7 @@ class MovieSorterApp:
     def save_progress(self):
         payload = json.dumps(
             {'movies': self.movies, 'match_count': self.match_count, 'dirty': self.dirty,
-             'focus_top': self.focus_top},
+             'focus_top': self.focus_top, 'quick': self.quick},
             ensure_ascii=False, indent=2
         )
         atomic_write_text(PROGRESS_FILE, payload)
@@ -1003,7 +1025,7 @@ class MovieSorterApp:
     def run_cli(self):
         print("\n" + "=" * 55)
         print(" 電影二選一評分系統 (Terminal 模式)")
-        print(" 指令: [1/2] 選擇勝者 | [3] 差不多 | [S] 換一組 | [Z] 復原 | [T] 只比前幾名 | [Q] 儲存退出")
+        print(" 指令: [1/2] 選擇勝者 | [3] 差不多 | [S] 換一組 | [Z] 復原 | [T] 只比前幾名 | [F] 快速模式 | [Q] 儲存退出")
         print("=" * 55)
 
         if len(self.movies) < 2:
@@ -1016,12 +1038,17 @@ class MovieSorterApp:
                 s1 = self.get_display_score(self.m1['elo'])
                 s2 = self.get_display_score(self.m2['elo'])
 
-                focus_info = f"  |  只比前 {self.focus_top} 名：{self.focus_status()}" if self.focus_top else ""
+                if self.quick:
+                    focus_info = f"  |  快速模式：{self.focus_status()}"
+                elif self.focus_top:
+                    focus_info = f"  |  只比前 {self.focus_top} 名：{self.focus_status()}"
+                else:
+                    focus_info = ""
                 print(f"\n[{self.progress_text()}{focus_info}]")
                 print(f" 1. {self.m1['title']} (★ {s1} | {self.m1['games']} 場)")
                 print(f" 2. {self.m2['title']} (★ {s2} | {self.m2['games']} 場)")
 
-                choice = input("請選擇 (1/2/3/S/Z/T/Q): ").strip().lower()
+                choice = input("請選擇 (1/2/3/S/Z/T/F/Q): ").strip().lower()
                 if choice == '1':
                     self.handle_choice(1)
                     self.next_match()
@@ -1044,12 +1071,15 @@ class MovieSorterApp:
                         print(f"⚠️ {error}")
                     else:
                         self.next_match()
+                elif choice == 'f':
+                    self.toggle_quick()
+                    print(f"⚡ 快速模式已開啟：每部比滿 {QUICK_GAMES} 場。" if self.quick else "快速模式已關閉。")
                 elif choice == 'q':
                     self.cli_save()
                     print("已退出系統。")
                     return
                 else:
-                    print("無效輸入，請輸入 1, 2, 3(差不多), S(跳過), Z(復原), T(只比前幾名) 或 Q(儲存退出)。")
+                    print("無效輸入，請輸入 1, 2, 3(差不多), S(跳過), Z(復原), T(只比前幾名), F(快速模式) 或 Q(儲存退出)。")
         except (KeyboardInterrupt, EOFError):
             print("\n\n偵測到中斷，正在為您自動儲存目前進度並匯出...")
             self.cli_save()

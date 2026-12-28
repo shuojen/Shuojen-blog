@@ -22,25 +22,25 @@ irm christitus.com/win | iex
 
 ![img](./002.png) 
 
-1. Install (軟體安裝)
+1. Install（軟體安裝）
 
 它像是一個軟體商店的自動化面板，透過微軟官方的 `winget` 引擎，讓你勾選多個軟體後一鍵安裝，自動跳過「下一步、下一步」的視窗，也不會被夾帶廣告軟體，裡面還有「Upgrade All」按鈕，幫你把電腦裡所有軟體一次升到最新版，也可以找到許多不錯的軟體喔。
 
-2. Tweaks (系統優化)
+2. Tweaks（系統優化）
 
 修改登錄檔（Registry）和系統服務，來關閉不需要的功能，關閉微軟的數據追蹤，還可以強硬移除 Edge 和 Onedrive 等等煩人軟體，以及移除內建廣告。
 
-3. Config (功能配置)
+3. Config（功能配置）
 
 管理 Windows 選用功能（Optional Features）和特定的修復腳本，開啟或關閉 WSL，重設 Windows Update、修復損壞的系統檔案的快速修復工具。
 
-4. Updates (更新管理)
+4. Updates（更新管理）
 
 可以將**功能更新**延遲 1 年，**安全性更新**延遲 4 天：基本的安全修補程式還是會裝，但會稍微晚幾天，以防剛發布的補丁有災情（我選 Security Settings）。
 
-5. Win11 Creator (客製化安裝檔)
+5. Win11 Creator（客製化安裝檔）
 
-製作一個極致簡約版的 Windows 11 安裝映像檔 (ISO)。
+製作一個極致簡約版的 Windows 11 安裝映像檔（ISO）。
 
 ## 我的 Tweaks 設定
 

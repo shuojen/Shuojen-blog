@@ -56,4 +56,4 @@ import BirthdayAnimation from '@site/src/components/BirthdayAnimation/BirthdayAn
 
 [^1]:現在[夜間模式](https://ikuka.blog/blog/)的這種 `#1F1719` 暗紅色整個感覺就不一樣了，好好看！哎呀光是一個底色馬上就跟我這種臭直男拉開差距了 QQ
 
-[^2]:昨天看到新 Docusaurus 頁面心裡就期待的不行了，奇怪又不是自己大改網站是在興奮什麼(?)
+[^2]:昨天看到新 Docusaurus 頁面心裡就期待的不行了，奇怪又不是自己大改網站是在興奮什麼（?）

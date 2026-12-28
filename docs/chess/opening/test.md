@@ -9,7 +9,7 @@ draft: true
 import { ChessStudyBlack } from '@site/src/components/Chess/ChessStudy';
 import frenchExchange from '../pgn/french-exchange.pgn';
 
-這篇文章記錄我對抗 1.e4 的核心武器：**法蘭西防禦 (French Defense)**。我依據對手的不同回應，拆解成以下幾個主要變化分支。
+這篇文章記錄我對抗 1.e4 的核心武器：**法蘭西防禦（French Defense）**。我依據對手的不同回應，拆解成以下幾個主要變化分支。
 
 > 💡 **操作指南**：
 > - 點擊右側**著法樹中的任一步驟**可直接跳轉局面。
@@ -18,7 +18,7 @@ import frenchExchange from '../pgn/french-exchange.pgn';
 
 ---
 
-## 第一章：交換變化 (Exchange Variation)
+## 第一章：交換變化（Exchange Variation）
 當白棋選擇 3.exd5，局面會變得極度對稱。我們的目標是在穩固中尋找反擊，靈活調動輕子。
 
 <ChessStudyBlack
@@ -28,7 +28,7 @@ import frenchExchange from '../pgn/french-exchange.pgn';
 
 ---
 
-## 第二章：進兵變化 (Advance Variation)
+## 第二章：進兵變化（Advance Variation）
 當白棋走 3.e5 試圖封鎖中心。這是法蘭西防禦最經典的戰場！我們的核心戰略是**瘋狂進攻白棋的 d4 兵鏈基底**。
 
 <ChessStudyBlack
@@ -38,7 +38,7 @@ import frenchExchange from '../pgn/french-exchange.pgn';
 
 ---
 
-## 第三章：塔拉什變化 (Tarrasch Variation)
+## 第三章：塔拉什變化（Tarrasch Variation）
 白棋走 3.Nd2 是為了避免象被牽制，但同時也阻擋了白后對 d4 的防守，這條線考驗黑棋對中心動態的反擊時機。
 
 <ChessStudyBlack

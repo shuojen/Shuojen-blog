@@ -10,19 +10,19 @@ import YouTube from '@site/src/components/YouTube';
 *最後更新：2026-09-26*
 
 <img src={require('../img/019.webp').default} width="400" alt="img" />
-## 積分(Rating)
+## 積分（Rating）
 
-### 最高積分(Highest Rating)
+### 最高積分（Highest Rating）
 #### [Chess.com](https://www.chess.com/member/fubaba123911)
-* 中速棋(Rapid)：1849 分
-* 閃電棋(Blitz)：1713 分
-* 子彈棋(Bullet)：1605 分
+* 中速棋（Rapid）：1849 分
+* 閃電棋（Blitz）：1713 分
+* 子彈棋（Bullet）：1605 分
 #### [Lichess](https://lichess.org/@/fubaba)
-* 中速棋(Rapid)：2016 分
-* 閃電棋(Blitz)：1824 分
-* 子彈棋(Bullet)：1844 分
+* 中速棋（Rapid）：2016 分
+* 閃電棋（Blitz）：1824 分
+* 子彈棋（Bullet）：1844 分
 
-### 積分成長史(Chess.com Rapid)
+### 積分成長史（Chess.com Rapid）
 2021-12-17:達到 800
 
 >下了一個月的棋終於 800 分了！PR 值 52 ???
