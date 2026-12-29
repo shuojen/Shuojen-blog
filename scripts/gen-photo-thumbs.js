@@ -4,7 +4,9 @@
 // - 縮圖輸出到 static/photo-thumbs/<同原路徑>.webp（已列入 .gitignore，build 時重新產生）。
 // - 增量處理：縮圖已存在且比原圖新就跳過，只讀取尺寸。
 // - 寬高供照片牆做「等高排版」，避免直幅照片被裁切。
-// - 縮圖寬度（tw）供照片牆組 srcset：一般螢幕載縮圖，高解析螢幕改載原圖。
+// - 原圖高於 960px 時另外產生一份大縮圖（static/photo-thumbs/960/<同原路徑>.webp）。
+// - 縮圖寬度（tw、twLarge）供照片牆組 srcset：一般螢幕載小縮圖，高解析螢幕載大縮圖；
+//   原圖不到 960px 高就沒有大縮圖，由原圖代替。
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
@@ -14,9 +16,28 @@ const PHOTOBLOG_DIR = path.join(ROOT_DIR, 'photoblog');
 const THUMB_DIR = path.join(ROOT_DIR, 'static', 'photo-thumbs');
 const PHOTOS_FILE = path.join(ROOT_DIR, 'src/data/generated/photosData.json');
 
-const THUMB_HEIGHT = 480; // 照片牆列高約 240～320px，2 倍密度螢幕也夠用
+const THUMB_HEIGHT = 480; // 一般螢幕用
+const LARGE_THUMB_HEIGHT = 960; // 高解析螢幕用：照片牆實際列高最高約 410px，2 倍密度也夠
 const QUALITY = 78;
 const CONCURRENCY = 8;
+
+// 產生一份指定高度的縮圖；已存在且比原圖新就跳過
+async function writeThumb(srcPath, thumbPath, height, stats) {
+  const upToDate =
+    fs.existsSync(thumbPath) &&
+    fs.statSync(thumbPath).mtimeMs >= fs.statSync(srcPath).mtimeMs;
+  if (upToDate) {
+    stats.skipped++;
+    return;
+  }
+  fs.mkdirSync(path.dirname(thumbPath), { recursive: true });
+  await sharp(srcPath)
+    .rotate()
+    .resize({ height, withoutEnlargement: true })
+    .webp({ quality: QUALITY })
+    .toFile(thumbPath);
+  stats.generated++;
+}
 
 async function processPhoto(photo, stats) {
   const srcPath = path.join(PHOTOBLOG_DIR, photo.src);
@@ -25,7 +46,6 @@ async function processPhoto(photo, stats) {
     return photo;
   }
   const thumbRel = photo.src.replace(/\.[^.]+$/, '.webp');
-  const thumbPath = path.join(THUMB_DIR, thumbRel);
 
   const meta = await sharp(srcPath).metadata();
   // EXIF 方向 5～8 代表旋轉 90 度，寬高需對調
@@ -33,26 +53,19 @@ async function processPhoto(photo, stats) {
   const w = rotated ? meta.height : meta.width;
   const h = rotated ? meta.width : meta.height;
 
-  const upToDate =
-    fs.existsSync(thumbPath) &&
-    fs.statSync(thumbPath).mtimeMs >= fs.statSync(srcPath).mtimeMs;
-
-  if (!upToDate) {
-    fs.mkdirSync(path.dirname(thumbPath), { recursive: true });
-    await sharp(srcPath)
-      .rotate()
-      .resize({ height: THUMB_HEIGHT, withoutEnlargement: true })
-      .webp({ quality: QUALITY })
-      .toFile(thumbPath);
-    stats.generated++;
-  } else {
-    stats.skipped++;
-  }
+  await writeThumb(srcPath, path.join(THUMB_DIR, thumbRel), THUMB_HEIGHT, stats);
 
   // 縮圖實際寬度（withoutEnlargement：原圖比縮圖矮時維持原尺寸），供照片牆 srcset 使用
   const tw = h > THUMB_HEIGHT ? Math.round((w * THUMB_HEIGHT) / h) : w;
 
-  return { ...photo, w, h, tw, thumb: `photo-thumbs/${thumbRel}` };
+  const result = { ...photo, w, h, tw, thumb: `photo-thumbs/${thumbRel}` };
+
+  if (h > LARGE_THUMB_HEIGHT) {
+    await writeThumb(srcPath, path.join(THUMB_DIR, '960', thumbRel), LARGE_THUMB_HEIGHT, stats);
+    result.twLarge = Math.round((w * LARGE_THUMB_HEIGHT) / h);
+    result.thumbLarge = `photo-thumbs/960/${thumbRel}`;
+  }
+  return result;
 }
 
 async function main() {

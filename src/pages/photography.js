@@ -80,16 +80,15 @@ function FilterRow({ label, options, value, onChange }) {
 // 寬高比；缺資料時退回相機標準 3:2
 const aspectOf = (photo) => (photo.w && photo.h ? photo.w / photo.h : 1.5);
 
-// 等高排版會把照片拉寬以填滿整列，估算顯示寬度時預留的放大倍率
-const ROW_STRETCH = 1.2;
-
-// 依各斷點的列高（需與 CSS 的 --row-h 一致）估算照片顯示寬度，讓瀏覽器從 srcset 挑合適的檔案
+// 依各斷點的列高（需與 CSS 的 --row-h 一致）估算照片顯示寬度，讓瀏覽器從 srcset 挑合適的檔案。
+// 等高排版會把照片拉寬以填滿整列，stretch 是預留的放大倍率：螢幕越窄、一列張數越少，拉得越寬
+// （以全部照片模擬排版，約九成照片落在這個倍率內；估太小會挑到不夠清楚的縮圖）
 function photoSizes(aspect) {
-  const px = (rowH) => `${Math.ceil(rowH * aspect * ROW_STRETCH)}px`;
+  const px = (rowH, stretch) => `${Math.ceil(rowH * aspect * stretch)}px`;
   return [
-    `(max-width: 640px) min(${px(150)}, calc(100vw - 32px))`,
-    `(max-width: 1024px) min(${px(220)}, 100vw)`,
-    px(280),
+    `(max-width: 640px) min(${px(150, 1.8)}, calc(100vw - 32px))`,
+    `(max-width: 1024px) min(${px(220, 1.8)}, calc(100vw - 48px))`,
+    `min(${px(280, 1.5)}, calc(100vw - 48px))`,
   ].join(', ');
 }
 
@@ -171,6 +170,18 @@ export default function PhotoGallery() {
     [getFullPath],
   );
 
+  // 小縮圖（一般螢幕）＋大縮圖（高解析螢幕）；原圖不夠高、沒有大縮圖時才用原圖
+  const getSrcSet = useCallback(
+    (photo) => {
+      if (!photo.thumb || !photo.tw || photo.w <= photo.tw) return undefined;
+      const large = photo.thumbLarge
+        ? `${getFullPath(photo.thumbLarge)} ${photo.twLarge}w`
+        : `${getFullPath(photo.src)} ${photo.w}w`;
+      return `${getThumbPath(photo)} ${photo.tw}w, ${large}`;
+    },
+    [getFullPath, getThumbPath],
+  );
+
   // 初始化洗牌（只在瀏覽器端執行；伺服器端先輸出骨架佔位，避免整頁空白）
   useEffect(() => {
     const randomized = shuffleArray(photosData).map((photo, idx) => ({
@@ -186,9 +197,15 @@ export default function PhotoGallery() {
     const nextBatch = shuffledPhotos.slice(visibleCount, visibleCount + BATCH_SIZE);
     nextBatch.forEach((photo) => {
       const img = new Image();
+      // 與照片牆的 <img> 用同一組 srcset／sizes，預載到的才會是實際顯示的檔案
+      const srcSet = getSrcSet(photo);
+      if (srcSet) {
+        img.sizes = photoSizes(aspectOf(photo));
+        img.srcset = srcSet;
+      }
       img.src = getThumbPath(photo);
     });
-  }, [visibleCount, shuffledPhotos, getThumbPath]);
+  }, [visibleCount, shuffledPhotos, getThumbPath, getSrcSet]);
 
   // 取得目前需要顯示的扁平化照片陣列
   const visiblePhotos = useMemo(() => {
@@ -370,7 +387,7 @@ export default function PhotoGallery() {
               ))
             : visiblePhotos.map((photo, index) => {
                 const aspect = aspectOf(photo);
-                const hasSrcSet = Boolean(photo.thumb && photo.tw && photo.w > photo.tw);
+                const srcSet = getSrcSet(photo);
                 return (
                   <div
                     key={photo.stableId}
@@ -388,13 +405,8 @@ export default function PhotoGallery() {
                       <div className="photo-ratio" style={{ paddingBottom: `${100 / aspect}%` }}>
                         <img
                           src={getThumbPath(photo)}
-                          // 一般螢幕載縮圖；高解析螢幕（縮圖不夠銳利時）改載原圖
-                          srcSet={
-                            hasSrcSet
-                              ? `${getThumbPath(photo)} ${photo.tw}w, ${getFullPath(photo.src)} ${photo.w}w`
-                              : undefined
-                          }
-                          sizes={hasSrcSet ? photoSizes(aspect) : undefined}
+                          srcSet={srcSet}
+                          sizes={srcSet ? photoSizes(aspect) : undefined}
                           alt={photo.title || 'Photo'}
                           className="photo-card-img"
                           loading={index < 8 ? 'eager' : 'lazy'}
