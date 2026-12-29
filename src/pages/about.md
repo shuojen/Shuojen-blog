@@ -94,18 +94,16 @@ import Link from '@docusaurus/Link';
   </div>
 </div>
 
-<p className="abC-intro">這裡是我記錄生活和興趣的地方。我認為個人網頁是最好的社群平台，不需要遷就廣告、演算法、服務條款。這些是科技公司幫大家訂的規矩。</p>
-
-<p className="abC-intro">網路應該是全人類共享的公共資源。我想要在我的網域，說我想說的話，做我想做的事。</p>
+<p className="abC-intro">這裡是我記錄生活和興趣的地方，我支持開放自由的數位世界，大家應該享受沒有<strong>商業廣告</strong>、沒有<strong>演算法</strong>、沒有<strong>登入限制</strong>的社群自由，而不是限縮在大公司的框架下，等著它們隨時對你予取予求。</p>
 
 <p className="abC-intro abC-muted">（不知道該怎麼開始嗎？請看<a href="https://blogblog.club/resources/">這裡</a>架設一個屬於自己的網站吧。）</p>
 
 <div className="abC-marquee">
   <Marquee gradient={false} speed={50}>
-    <span style={{paddingRight: '4rem'}}>我直接放一盤 <a href="https://www.youtube.com/watch?v=oH-txHzE4jA">Bill Gates vs Magnus Carlsen</a> 九步就被將殺的對局，沒有為什麼，因為個人網頁很<strong><em>自由</em></strong>！</span>
+    <span style={{paddingRight: '4rem'}}>我直接放一盤 <a href="https://lichess.org/broadcast/fide-world-chess-championship-2026/game-12/vRbnvNEi/AiVxfFne">2026 世界棋王賽第 12 局</a>，辛達洛夫（Javokhir Sindarov）執黑棄后擊敗古克什（Gukesh D）的對局，沒有為什麼，因為個人網頁很<strong><em>自由</em></strong>！</span>
   </Marquee>
 </div>
-<Black pgn="1. e4 Nc6 2. Nf3 d5 3. Bd3 Nf6 4. exd5 Qxd5 5. Nc3 Qh5 6. O-O Bg4 7. h3 Ne5 8. hxg4 Nfxg4 9. Nxe5 Qh2#" />
+<Black pgn="1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Nc3 Nxc3 6. dxc3 Nc6 7. Be3 Bf5 8. Qd5 Qd7 9. O-O-O Be7 10. h4 a6 11. Kb1 h6 12. Re1 Be6 13. Qd2 O-O-O 14. Nd4 Nxd4 15. Bxd4 Rhg8 16. c4 h5 17. b3 g6 18. f3 Rde8 19. Qf2 Kb8 20. Be2 Qd8 21. g4 Bf6 22. Bd3 Bd7 23. Reg1 Bc6 24. Rh3 Qe7 25. Kc1 Qe6 26. Kd2 Be5 27. c3 Bf4+ 28. Kc2 Re7 29. Rhh1 Rge8 30. gxh5 gxh5 31. Rg7 Bd7 32. Qg2 c5 33. Bf2 Qe2+ 0-1" />
 
 <h2 className="abC-title">主要內容</h2>
 <div className="abC-tiles">
