@@ -121,6 +121,7 @@ export const westernMovies = [
   { title: "回到17歲", score: 7.8, note: "小時候看柴克·艾弗隆最帥的一部，老哏喜劇，滿好看的", poster: "./img/movie/回到17歲.webp", tags: ["2009", "喜劇", "愛情"] },
   { title: "末代武士", score: 7.8, note: "背景在 19 世紀的戰爭武士片", poster: "./img/movie/末代武士.webp", tags: ["2003", "戰爭"] },
   { title: "駭客任務", score: 7.8, note: "背景設定超越時代的厲害，基哥沒演技但真的很會選片", poster: "./img/movie/駭客任務.webp", tags: ["1999", "科幻", "劇情"] },
+  { title: "關鍵少數", score: 7.8, note: "很喜歡這種歷史傳記電影，好看", poster: "./img/movie/關鍵少數.webp", tags: ["2016", "傳記", "勵志"] },
   { title: "綠色奇蹟", score: 7.7, note: "改編自史蒂芬金的經典電影", poster: "./img/movie/綠色奇蹟.webp", tags: ["1999", "監獄", "劇情"] },
   { title: "班傑明的奇幻旅程", score: 7.7, note: "好看的奇幻愛情電影，小布越活越帥，顏值真的頂天了", poster: "./img/movie/班傑明的奇幻旅程.webp", tags: ["2008", "奇幻", "愛情"] },
   { title: "登峰造擊", score: 7.7, note: "Morgan Freeman 的旁白，像拳擊版刺激 1995", poster: "./img/movie/登峰造擊.webp", tags: ["2004", "運動"] },
