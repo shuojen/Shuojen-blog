@@ -31,6 +31,7 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
   let s, blocks, cuts, ring, cam, log, aim;
   let best = 0;
   let overAt = 0;
+  let acc = 0; // 還沒換算成步數的時間（毫秒）
   try { best = Number(window.localStorage.getItem(BEST_KEY)) || 0; } catch { /* 讀不到就從 0 開始 */ }
 
   // --- 音效 ---
@@ -99,6 +100,9 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
     onOver({ score: s.score, floors: s.floors, previous, log: log.join('.') });
   };
   const place = () => {
+    // 以玩家看到的位置為準：畫面已經走到下一步的後半，就算下一步
+    if (shown >= 0.5) { s.frame++; acc -= STEP; }
+    shown = 0;
     log.push(s.frame.toString(36));
     const y = blocks.length * BLOCK;
     const e = drop(s);
@@ -141,7 +145,17 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
   });
 
   // --- 畫面 ---
-  const rect = (color, x, y, w, h) => { g.fillStyle = color; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  // 座標一律用 160×240 的格子，畫的時候才換成螢幕的實際像素，移動才會細緻
+  let scale = 1; // 一格等於幾個實際像素
+  let shown = 0; // 畫面比規則多走了幾分之幾步（0～1），補上更新率跟 60 對不齊的落差
+  let view = 0; // 這一格畫面的鏡頭高度
+  const snap = (v) => Math.round(v * scale) / scale;
+  const rect = (color, x, y, w, h) => {
+    const left = Math.round(x * scale);
+    const top = Math.round(y * scale);
+    g.fillStyle = color;
+    g.fillRect(left, top, Math.max(1, Math.round((x + w) * scale) - left), Math.max(1, Math.round((y + h) * scale) - top));
+  };
   const widthOf = (text, k) => (String(text).length * 4 - 1) * k;
   const write = (text, x, y, k) => {
     [...String(text)].forEach((ch, i) => FONT[ch]?.forEach((bits, row) => {
@@ -150,24 +164,23 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
   };
   const center = (text, y, k) => write(text, Math.round((W - widthOf(text, k)) / 2), y, k);
   const toX = (v) => W / 2 + (v - START / 2) / 100;
-  const toY = (v) => H - 40 - v + cam;
-  const block = (x, y, w) => {
-    const left = Math.round(toX(x));
-    rect(INK, left, toY(y), Math.max(1, Math.round(toX(x + w)) - left), BLOCK - 1);
-  };
+  const toY = (v) => H - 40 - v + view;
+  const block = (x, y, w) => rect(INK, snap(toX(x)), toY(y), snap(w / 100), BLOCK - 1);
+  const target = () => Math.max(0, blocks.length * BLOCK - 90);
   const draw = () => {
+    view = snap(cam + (target() - cam) * 0.12 * shown);
     rect(BG, 0, 0, W, H);
     rect(INK, 0, toY(-BLOCK), W, 1);
     for (let n = Math.max(0, Math.floor((cam - 50) / BLOCK)); n < blocks.length; n++) block(blocks[n].x, n * BLOCK, blocks[n].w);
-    for (const c of cuts) block(c.x, c.y, c.w);
-    if (mode === 'demo' || mode === 'play') block(s.x + offsetOf(s), blocks.length * BLOCK, s.w);
+    for (const c of cuts) block(c.x + c.vx * shown, c.y - (c.vy + 0.22) * shown, c.w);
+    if (mode === 'demo' || mode === 'play') block(s.x + offsetOf({ ...s, frame: s.frame + shown }), blocks.length * BLOCK, s.w);
     if (ring) {
       // 完美：外圍一圈細線，往外擴一點就淡掉
       const d = calm ? 3 : 2 + Math.floor(ring.t / 3);
       const color = ['#ddd', '#aaa', '#777', '#444'][ring.t >> 2];
-      const left = Math.round(toX(ring.x)) - d;
-      const top = Math.round(toY(ring.y)) - d;
-      const w = Math.round(toX(ring.x + ring.w)) + d - left;
+      const left = snap(toX(ring.x)) - d;
+      const top = toY(ring.y) - d;
+      const w = snap(ring.w / 100) + d * 2;
       const h = BLOCK - 1 + d * 2;
       rect(color, left, top, w, 1);
       rect(color, left, top + h - 1, w, 1);
@@ -182,7 +195,7 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
   const tick = () => {
     if (mode === 'demo' || mode === 'play') s.frame++;
     if (mode === 'demo' && s.frame >= aim) place();
-    cam += (Math.max(0, blocks.length * BLOCK - 90) - cam) * 0.12;
+    cam += (target() - cam) * 0.12;
     if (ring && ++ring.t >= 14) ring = null;
     for (const c of cuts) { c.vy += 0.22; c.y -= c.vy; c.x += c.vx; }
     cuts = cuts.filter((c) => c.y > cam - 60);
@@ -191,14 +204,14 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
   // 捲出畫面或切到別的分頁就完全停下來，不耗電
   let raf = 0;
   let last = 0;
-  let acc = 0;
   let visible = false;
   const loop = (now) => {
     raf = requestAnimationFrame(loop);
     acc += Math.min(now - last, 100);
     last = now;
-    if (acc < STEP) return;
-    for (; acc >= STEP; acc -= STEP) if (!(calm && mode === 'demo')) tick();
+    const still = calm && mode === 'demo';
+    for (; acc >= STEP; acc -= STEP) if (!still) tick();
+    shown = still ? 0 : Math.max(0, acc / STEP);
     draw();
   };
   const run = () => {
@@ -207,6 +220,15 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
   };
   const observer = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
   observer.observe(canvas);
+  const resizer = new ResizeObserver(() => {
+    const width = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 3));
+    if (!width || width === canvas.width) return;
+    scale = width / W;
+    canvas.width = width;
+    canvas.height = Math.round(H * scale);
+    draw(); // 改大小會清空畫布，馬上補畫
+  });
+  resizer.observe(canvas);
   document.addEventListener('visibilitychange', run, { signal: abort.signal });
 
   demo();
@@ -230,6 +252,7 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
     destroy() {
       abort.abort();
       observer.disconnect();
+      resizer.disconnect();
       cancelAnimationFrame(raf);
       audio?.close();
     },
