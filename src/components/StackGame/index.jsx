@@ -67,6 +67,8 @@ export default function StackGame() {
   const [result, setResult] = useState(null);
   const [sound, setSound] = useState(false);
   const [boards, setBoards] = useState(null);
+  const [offline, setOffline] = useState(false); // 排行榜連不上：電腦版不留右邊的位置
+  const [wide, setWide] = useState(false); // 電腦版：排行榜在遊戲右邊，預設展開
   const [tab, setTab] = useState('week');
   const [pending, setPending] = useState(null); // 還沒登記的最好一局
   const [form, setForm] = useState({ name: '', url: '' });
@@ -129,7 +131,7 @@ export default function StackGame() {
         if (!alive) return;
         showBoards(data);
         if (!data.week.length && data.all.length) setTab('all');
-      }).catch(() => {});
+      }).catch(() => alive && setOffline(true));
     }, { rootMargin: '300px' });
     observer.observe(canvasRef.current);
 
@@ -139,6 +141,14 @@ export default function StackGame() {
       game.destroy();
     };
   }, [showBoards]);
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 900px)'); // 跟 styles.module.css 的斷點一致
+    const update = () => setWide(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   const toggleSound = () => {
     gameRef.current?.setSound(!sound);
@@ -174,89 +184,94 @@ export default function StackGame() {
   const gap = result && result.previous - result.score;
 
   return (
-    <section className={styles.wrap} aria-label="小遊戲：疊塔">
-      <div className={styles.bar}>
-        <button type="button" className={styles.icon} onClick={() => gameRef.current?.restart()} aria-label="重來一局" title="重來一局">
-          {/* Lucide 的 rotate-ccw */}
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-            <path d="M3 3v5h5" />
-          </svg>
-        </button>
-        <button type="button" className={styles.icon} onClick={toggleSound} aria-label={sound ? '關閉音效' : '開啟音效'} title={sound ? '關閉音效' : '開啟音效'}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />
-            {sound
-              ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
-              : <path d="m16 9 6 6M22 9l-6 6" />}
-          </svg>
-        </button>
+    <section className={offline ? styles.wrap : `${styles.wrap} ${styles.split}`} aria-label="小遊戲：疊塔">
+      <div>
+        <div className={styles.bar}>
+          <button type="button" className={styles.icon} onClick={() => gameRef.current?.restart()} aria-label="重來一局" title="重來一局">
+            {/* Lucide 的 rotate-ccw */}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <button type="button" className={styles.icon} onClick={toggleSound} aria-label={sound ? '關閉音效' : '開啟音效'} title={sound ? '關閉音效' : '開啟音效'}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />
+              {sound
+                ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+                : <path d="m16 9 6 6M22 9l-6 6" />}
+            </svg>
+          </button>
+        </div>
+
+        <div className={styles.screen}>
+          <canvas
+            ref={canvasRef}
+            width={160}
+            height={240}
+            tabIndex={0}
+            role="button"
+            aria-label="疊塔遊戲，點一下或按空白鍵放下方塊"
+          />
+          {mode === 'over' && result && (
+            <div className={styles.panel} role="status">
+              <strong>{result.score.toLocaleString()} 分</strong>
+              <p>疊了 {result.floors} 層</p>
+              <p>{gap < 0 ? '個人新紀錄！' : gap === 0 ? '追平個人紀錄' : `再 ${gap} 分就追平個人紀錄`}</p>
+              {result.rival && <p className={styles.rival}>再 {result.rival.score - result.score + 10} 分就超過 {result.rival.name}</p>}
+              <p className={styles.go}>點一下再玩</p>
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className={styles.screen}>
-        <canvas
-          ref={canvasRef}
-          width={160}
-          height={240}
-          tabIndex={0}
-          role="button"
-          aria-label="疊塔遊戲，點一下或按空白鍵放下方塊"
-        />
-        {mode === 'over' && result && (
-          <div className={styles.panel} role="status">
-            <strong>{result.score.toLocaleString()} 分</strong>
-            <p>疊了 {result.floors} 層</p>
-            <p>{gap < 0 ? '個人新紀錄！' : gap === 0 ? '追平個人紀錄' : `再 ${gap} 分就追平個人紀錄`}</p>
-            {result.rival && <p className={styles.rival}>再 {result.rival.score - result.score + 10} 分就超過 {result.rival.name}</p>}
-            <p className={styles.go}>點一下再玩</p>
-          </div>
+      <div className={styles.side}>
+        {boards && pending && mode !== 'play' && (
+          <form className={styles.form} onSubmit={submit}>
+            <div>你有一局 <b>{pending.score.toLocaleString()}</b> 分，要登記嗎？</div>
+            <input
+              type="text" maxLength={12} required autoComplete="nickname" placeholder="稱呼" aria-label="稱呼"
+              value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
+            />
+            <input
+              type="url" maxLength={200} pattern="https?://.+" title={ERRORS.url} placeholder="網站（選填）" aria-label="網站（選填）"
+              value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })}
+            />
+            <div className={styles.buttons}>
+              <button type="submit" disabled={sending}>{sending ? '登記中…' : '登記'}</button>
+              <button type="button" onClick={() => { setPending(null); setMessage(''); }}>略過</button>
+            </div>
+          </form>
+        )}
+        <p className={styles.message} role="status">{message}</p>
+
+        {boards && (
+          <details className={styles.board} open={wide}>
+            <summary>排行榜</summary>
+            <div className={styles.tabs}>
+              {TABS.map(([key, label]) => (
+                <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>
+              ))}
+            </div>
+            <ol key={tab}>
+              {rows.length === 0 && <li className={styles.empty}>{tab === 'week' ? '本週還沒有紀錄，來當第一個吧' : '還沒有紀錄'}</li>}
+              {rows.map((r, i) => {
+                const name = r.name || countryOf(r.country);
+                return (
+                  <li key={i} className={r.name && r.name.normalize('NFKC') === me.normalize('NFKC') ? styles.me : undefined}>
+                    <span className={tab === 'recent' ? styles.time : styles.rank}>{tab === 'recent' ? timeOf(r.time) : i + 1}</span>
+                    {r.url
+                      ? <a className={styles.name} title={name} href={r.url} target="_blank" rel="noopener noreferrer nofollow ugc">{name}</a>
+                      : <span className={styles.name} title={name}>{name}</span>}
+                    <span className={styles.floors}>{r.floors} 層</span>
+                    <span className={styles.score}>{r.score.toLocaleString()}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
         )}
       </div>
-
-      {boards && pending && mode !== 'play' && (
-        <form className={styles.form} onSubmit={submit}>
-          <div>你有一局 <b>{pending.score.toLocaleString()}</b> 分，要登記排行榜嗎？</div>
-          <input
-            type="text" maxLength={12} required autoComplete="nickname" placeholder="稱呼" aria-label="稱呼"
-            value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-          />
-          <input
-            type="url" maxLength={200} pattern="https?://.+" title={ERRORS.url} placeholder="網站（選填）" aria-label="網站（選填）"
-            value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })}
-          />
-          <div className={styles.buttons}>
-            <button type="submit" disabled={sending}>{sending ? '登記中…' : '登記'}</button>
-            <button type="button" onClick={() => { setPending(null); setMessage(''); }}>略過</button>
-          </div>
-        </form>
-      )}
-      <p className={styles.message} role="status">{message}</p>
-
-      {boards && (
-        <details className={styles.board}>
-          <summary>排行榜</summary>
-          <div className={styles.tabs}>
-            {TABS.map(([key, label]) => (
-              <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>
-            ))}
-          </div>
-          <ol key={tab}>
-            {rows.length === 0 && <li className={styles.empty}>{tab === 'week' ? '本週還沒有紀錄，來當第一個吧' : '還沒有紀錄'}</li>}
-            {rows.map((r, i) => {
-              const name = r.name || countryOf(r.country);
-              return (
-                <li key={i} className={r.name && r.name.normalize('NFKC') === me.normalize('NFKC') ? styles.me : undefined}>
-                  <span className={tab === 'recent' ? styles.time : styles.rank}>{tab === 'recent' ? timeOf(r.time) : i + 1}</span>
-                  {r.url
-                    ? <a className={styles.name} title={name} href={r.url} target="_blank" rel="noopener noreferrer nofollow ugc">{name}</a>
-                    : <span className={styles.name} title={name}>{name}</span>}
-                  <span className={styles.score}>{r.score.toLocaleString()}</span>
-                </li>
-              );
-            })}
-          </ol>
-        </details>
-      )}
     </section>
   );
 }

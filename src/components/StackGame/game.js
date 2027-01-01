@@ -5,8 +5,6 @@ const W = 160;
 const H = 240;
 const BLOCK = 10;
 const STEP = 1000 / 60;
-const BG = '#111';
-const INK = '#eee';
 const BEST_KEY = 'stack_game_best';
 
 // 3×5 像素字，每列用 3 個位元表示
@@ -145,6 +143,17 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
   });
 
   // --- 畫面 ---
+  // 顏色寫在 styles.module.css（日夜各一組），切換日夜模式時重讀一次
+  let BG, INK, FADE;
+  const readColors = () => {
+    const css = window.getComputedStyle(canvas);
+    BG = css.backgroundColor;
+    INK = css.color;
+    const from = INK.match(/[\d.]+/g).map(Number);
+    const to = BG.match(/[\d.]+/g).map(Number);
+    // 「完美」外框線：從方塊的顏色分四段淡到底色
+    FADE = [0.1, 0.3, 0.55, 0.77].map((k) => `rgb(${[0, 1, 2].map((i) => Math.round(from[i] + (to[i] - from[i]) * k)).join(', ')})`);
+  };
   // 座標一律用 160×240 的格子，畫的時候才換成螢幕的實際像素，移動才會細緻
   let scale = 1; // 一格等於幾個實際像素
   let shown = 0; // 畫面比規則多走了幾分之幾步（0～1），補上更新率跟 60 對不齊的落差
@@ -177,7 +186,7 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
     if (ring) {
       // 完美：外圍一圈細線，往外擴一點就淡掉
       const d = calm ? 3 : 2 + Math.floor(ring.t / 3);
-      const color = ['#ddd', '#aaa', '#777', '#444'][ring.t >> 2];
+      const color = FADE[ring.t >> 2];
       const left = snap(toX(ring.x)) - d;
       const top = toY(ring.y) - d;
       const w = snap(ring.w / 100) + d * 2;
@@ -231,6 +240,10 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
   resizer.observe(canvas);
   document.addEventListener('visibilitychange', run, { signal: abort.signal });
 
+  const theme = new MutationObserver(() => { readColors(); draw(); });
+  theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  readColors();
   demo();
   draw();
 
@@ -253,6 +266,7 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
       abort.abort();
       observer.disconnect();
       resizer.disconnect();
+      theme.disconnect();
       cancelAnimationFrame(raf);
       audio?.close();
     },

@@ -1,4 +1,4 @@
-/* 首頁小遊戲「疊塔」：顏色跟著網站的日夜模式走，遊戲畫面固定深底 */
+/* 首頁小遊戲「疊塔」：顏色跟著網站的日夜模式走 */
 .wrap {
   width: min(100%, 320px);
   margin: 48px auto 24px;
@@ -53,17 +53,26 @@
   justify-content: flex-end;
 }
 
+/* 底色跟網頁背景一樣，方塊顏色日夜各一個；game.js 會從 canvas 讀這兩個值 */
 .screen {
+  --game-bg: var(--ifm-background-color);
+  --game-ink: #444;
   position: relative;
   border: 1px solid var(--ifm-color-emphasis-300);
-  background: #111;
+  background: var(--game-bg);
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
 
+[data-theme='dark'] .screen {
+  --game-ink: #c8c8c8;
+}
+
 .screen canvas {
   display: block;
+  background-color: var(--game-bg);
+  color: var(--game-ink);
   width: 100%;
   aspect-ratio: 2 / 3;
   image-rendering: pixelated;
@@ -81,8 +90,10 @@
   position: absolute;
   inset: 24% 10% auto;
   padding: 12px 8px;
-  background: #eee;
-  color: #111;
+  background: var(--game-bg);
+  color: var(--game-ink);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  box-shadow: 0 0 0 6px var(--game-bg); /* 留一圈空隙，塔不會貼著框 */
   text-align: center;
   line-height: 1.5;
   pointer-events: none;
@@ -225,8 +236,19 @@
   white-space: nowrap;
 }
 
+.floors,
 .score {
+  flex: none;
+  text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.floors {
+  opacity: 0.6;
+}
+
+.score {
+  min-width: 3.4em;
 }
 
 /* 有填網站的名字：跟其他名字一樣亮，用底線表示可以點 */
@@ -235,4 +257,85 @@
   text-decoration: underline;
   text-decoration-color: var(--ifm-color-emphasis-500);
   text-underline-offset: 3px;
+}
+
+/* 電腦版：遊戲在正中間當主角，排行榜縮小變淡放在右邊；滑鼠移過去才變清楚 */
+@media (min-width: 900px) {
+  .split {
+    display: grid;
+    grid-template-columns: 220px 320px 220px; /* 左邊留一樣寬的空白，遊戲才會置中 */
+    gap: 32px;
+    align-items: start;
+    width: auto;
+  }
+
+  .split > :first-child {
+    grid-column: 2;
+  }
+
+  .split .side {
+    padding-top: 40px;
+    font-size: 0.78rem;
+    opacity: 0.75;
+  }
+
+  .split .side:hover,
+  .split .side:focus-within {
+    opacity: 1;
+  }
+
+  .split .form {
+    gap: 6px;
+    margin: 0 0 12px;
+  }
+
+  .split .form input {
+    padding: 4px 8px;
+    border-color: var(--ifm-color-emphasis-300);
+    font-size: inherit;
+  }
+
+  .split .side button {
+    min-height: 28px;
+    padding: 2px 8px;
+    border-color: var(--ifm-color-emphasis-300);
+  }
+
+  .split .board {
+    margin-top: 0;
+    font-size: inherit;
+  }
+
+  .split .board summary {
+    padding: 2px 0 6px;
+  }
+
+  /* 選到的分頁只用粗體，不用整塊底色 */
+  .split .tabs button[aria-pressed='true'] {
+    background: none;
+    color: inherit;
+    font-weight: bold;
+  }
+
+  /* 高度加上登記表單也不超過遊戲，表單出現時畫面才不會跳動 */
+  .split .board ol {
+    max-height: 214px; /* 最後一列露一半，看得出可以往下捲 */
+    scrollbar-width: none;
+  }
+
+  .split .form ~ .board ol {
+    max-height: 157px;
+  }
+
+  .split .board li {
+    gap: 6px;
+    padding: 3px 0;
+    border-bottom: 0;
+  }
+
+  .split .rank,
+  .split .time,
+  .split .floors {
+    opacity: 0.8;
+  }
 }
