@@ -27,8 +27,8 @@
         "犯罪"
       ],
       "category": "westernMovies",
-      "elo": 1911.5170701282004,
-      "games": 4,
+      "elo": 1918.3651170120825,
+      "games": 9,
       "exported_score": 9.5
     },
     {
@@ -42,8 +42,8 @@
         "溫馨"
       ],
       "category": "westernMovies",
-      "elo": 1910.0522175673773,
-      "games": 4,
+      "elo": 1915.7729614710245,
+      "games": 8,
       "exported_score": 9.5
     },
     {
@@ -58,8 +58,8 @@
         "諾蘭"
       ],
       "category": "westernMovies",
-      "elo": 1879.7930712980765,
-      "games": 15,
+      "elo": 1886.2758793921387,
+      "games": 18,
       "exported_score": 9.4
     },
     {
@@ -73,13 +73,13 @@
         "犯罪"
       ],
       "category": "westernMovies",
-      "elo": 1870.1688897576535,
-      "games": 16,
+      "elo": 1876.3781345629895,
+      "games": 17,
       "exported_score": 9.4
     },
     {
       "title": "刺激1995",
-      "score": 9.3,
+      "score": 9.4,
       "note": "監獄劇情神片，很療癒，就連電影名也是個神奇的傳說",
       "poster": "./img/movie/刺激1995.webp",
       "tags": [
@@ -88,13 +88,13 @@
         "監獄"
       ],
       "category": "westernMovies",
-      "elo": 1862.766238948784,
-      "games": 4,
-      "exported_score": 9.3
+      "elo": 1872.2313093174855,
+      "games": 10,
+      "exported_score": 9.4
     },
     {
       "title": "阿甘正傳",
-      "score": 9.3,
+      "score": 9.4,
       "note": "不管從頭從中間從哪裡都可以超順的看完",
       "poster": "./img/movie/阿甘正傳.webp",
       "tags": [
@@ -103,9 +103,9 @@
         "溫馨"
       ],
       "category": "westernMovies",
-      "elo": 1860.4109089379913,
-      "games": 4,
-      "exported_score": 9.3
+      "elo": 1881.0934577115368,
+      "games": 9,
+      "exported_score": 9.4
     },
     {
       "title": "型男飛行日誌",
@@ -118,13 +118,13 @@
         "溫馨"
       ],
       "category": "westernMovies",
-      "elo": 1833.7278762057254,
-      "games": 15,
+      "elo": 1834.6173447930223,
+      "games": 16,
       "exported_score": 9.2
     },
     {
       "title": "明日邊界",
-      "score": 9.2,
+      "score": 9.1,
       "note": "流暢有趣，題材有意思的科幻爽片",
       "poster": "./img/movie/明日邊界.webp",
       "tags": [
@@ -133,9 +133,9 @@
         "動作"
       ],
       "category": "westernMovies",
-      "elo": 1833.6530012964397,
-      "games": 15,
-      "exported_score": 9.2
+      "elo": 1827.9198808217284,
+      "games": 18,
+      "exported_score": 9.1
     },
     {
       "title": "彗星來的那一夜",
@@ -148,8 +148,8 @@
         "科幻"
       ],
       "category": "westernMovies",
-      "elo": 1829.4352646498126,
-      "games": 16,
+      "elo": 1824.8179879931863,
+      "games": 19,
       "exported_score": 9.1
     },
     {
@@ -163,8 +163,8 @@
         "溫馨"
       ],
       "category": "westernMovies",
-      "elo": 1827.3371441248773,
-      "games": 13,
+      "elo": 1828.3134290089276,
+      "games": 15,
       "exported_score": 9.1
     },
     {
@@ -184,7 +184,7 @@
     },
     {
       "title": "三個傻瓜",
-      "score": 9.1,
+      "score": 9.2,
       "note": "我心中的第一名印度電影，經典，有笑有淚",
       "poster": "./img/movie/三個傻瓜.webp",
       "tags": [
@@ -193,13 +193,13 @@
         "溫馨"
       ],
       "category": "westernMovies",
-      "elo": 1824.0030173604248,
-      "games": 4,
-      "exported_score": 9.1
+      "elo": 1843.1345721865746,
+      "games": 8,
+      "exported_score": 9.2
     },
     {
       "title": "同盟鶼鰈",
-      "score": 9.1,
+      "score": 9.0,
       "note": "超棒的愛情諜戰片",
       "poster": "./img/movie/同盟鶼鰈.webp",
       "tags": [
@@ -208,13 +208,13 @@
         "諜戰"
       ],
       "category": "westernMovies",
-      "elo": 1823.1419209133612,
-      "games": 14,
-      "exported_score": 9.1
+      "elo": 1809.4447043585883,
+      "games": 16,
+      "exported_score": 9.0
     },
     {
       "title": "黑暗騎士",
-      "score": 9.1,
+      "score": 8.9,
       "note": "希斯萊傑篡位主角的最神英雄片",
       "poster": "./img/movie/黑暗騎士.webp",
       "tags": [
@@ -224,13 +224,13 @@
         "諾蘭"
       ],
       "category": "westernMovies",
-      "elo": 1819.4705410504687,
-      "games": 4,
-      "exported_score": 9.1
+      "elo": 1789.8774565176907,
+      "games": 9,
+      "exported_score": 8.9
     },
     {
       "title": "宿劫",
-      "score": 9.1,
+      "score": 8.8,
       "note": "很喜歡這個導演的劇情切角，又有他獨特的幽默風格。作品非常完整漂亮，不落俗套",
       "poster": "./img/movie/宿劫.webp",
       "tags": [
@@ -240,13 +240,13 @@
         "喜劇"
       ],
       "category": "westernMovies",
-      "elo": 1815.2602812654532,
-      "games": 4,
-      "exported_score": 9.1
+      "elo": 1765.7056385942035,
+      "games": 10,
+      "exported_score": 8.8
     },
     {
       "title": "控制",
-      "score": 9.0,
+      "score": 9.1,
       "note": "抽絲剝繭的懸疑片，喜歡到借了原著來讀，還原度很高",
       "poster": "./img/movie/控制.webp",
       "tags": [
@@ -255,9 +255,9 @@
         "犯罪"
       ],
       "category": "westernMovies",
-      "elo": 1809.6333515087858,
-      "games": 15,
-      "exported_score": 9.0
+      "elo": 1822.200224756522,
+      "games": 17,
+      "exported_score": 9.1
     },
     {
       "title": "神鬼交鋒",
@@ -286,8 +286,8 @@
         "犯罪"
       ],
       "category": "westernMovies",
-      "elo": 1805.6662823166903,
-      "games": 3,
+      "elo": 1799.6401753406071,
+      "games": 10,
       "exported_score": 9.0
     },
     {
@@ -301,8 +301,8 @@
         "溫馨"
       ],
       "category": "westernMovies",
-      "elo": 1801.8780532125259,
-      "games": 15,
+      "elo": 1808.0042116884913,
+      "games": 19,
       "exported_score": 9.0
     },
     {
@@ -332,8 +332,8 @@
         "驚悚"
       ],
       "category": "westernMovies",
-      "elo": 1773.622557359849,
-      "games": 13,
+      "elo": 1787.050005167514,
+      "games": 15,
       "exported_score": 8.9
     },
     {
@@ -346,13 +346,13 @@
         "科幻"
       ],
       "category": "westernMovies",
-      "elo": 1761.862611644531,
-      "games": 15,
+      "elo": 1768.4940325166178,
+      "games": 16,
       "exported_score": 8.8
     },
     {
       "title": "再見列寧",
-      "score": 8.8,
+      "score": 8.7,
       "note": "柏林圍牆倒下為背景的電影，以喜劇作為呈現方式非常生動有趣，很喜歡",
       "poster": "./img/movie/再見列寧.webp",
       "tags": [
@@ -361,9 +361,9 @@
         "戰爭"
       ],
       "category": "westernMovies",
-      "elo": 1760.0000000000002,
-      "games": 12,
-      "exported_score": 8.8
+      "elo": 1745.725417232798,
+      "games": 14,
+      "exported_score": 8.7
     },
     {
       "title": "日租家庭",
@@ -434,8 +434,8 @@
         "犯罪"
       ],
       "category": "westernMovies",
-      "elo": 1739.1524440586522,
-      "games": 4,
+      "elo": 1741.2526158107378,
+      "games": 8,
       "exported_score": 8.7
     },
     {
@@ -449,8 +449,8 @@
         "昆丁"
       ],
       "category": "westernMovies",
-      "elo": 1738.346065151108,
-      "games": 15,
+      "elo": 1731.8908525040733,
+      "games": 16,
       "exported_score": 8.7
     },
     {
@@ -464,8 +464,8 @@
         "戰爭"
       ],
       "category": "westernMovies",
-      "elo": 1737.5095189182996,
-      "games": 12,
+      "elo": 1744.4203653782622,
+      "games": 13,
       "exported_score": 8.7
     },
     {
@@ -479,13 +479,13 @@
         "溫馨"
       ],
       "category": "westernMovies",
-      "elo": 1736.6873190209703,
-      "games": 14,
+      "elo": 1743.5218014488262,
+      "games": 15,
       "exported_score": 8.7
     },
     {
       "title": "逆轉人生",
-      "score": 8.7,
+      "score": 8.6,
       "note": "真實故事改編的溫馨感動故事",
       "poster": "./img/movie/逆轉人生.webp",
       "tags": [
@@ -495,9 +495,9 @@
         "傳記"
       ],
       "category": "westernMovies",
-      "elo": 1730.592497804679,
-      "games": 17,
-      "exported_score": 8.7
+      "elo": 1724.2631590134781,
+      "games": 18,
+      "exported_score": 8.6
     },
     {
       "title": "龍捲風暴",
@@ -509,13 +509,13 @@
         "災難"
       ],
       "category": "westernMovies",
-      "elo": 1724.0426271766714,
-      "games": 14,
+      "elo": 1711.240134580862,
+      "games": 16,
       "exported_score": 8.6
     },
     {
       "title": "戰慄遊戲",
-      "score": 8.6,
+      "score": 8.8,
       "note": "經典老驚悚片，超級好看又精彩",
       "poster": "./img/movie/戰慄遊戲.webp",
       "tags": [
@@ -524,9 +524,9 @@
         "經典"
       ],
       "category": "westernMovies",
-      "elo": 1720.5542392409934,
-      "games": 4,
-      "exported_score": 8.6
+      "elo": 1761.085573559885,
+      "games": 8,
+      "exported_score": 8.8
     },
     {
       "title": "靈異第六感",
@@ -538,8 +538,8 @@
         "懸疑"
       ],
       "category": "westernMovies",
-      "elo": 1720.2073174490506,
-      "games": 16,
+      "elo": 1714.3596781367746,
+      "games": 17,
       "exported_score": 8.6
     },
     {
@@ -558,7 +558,7 @@
     },
     {
       "title": "愛你致死不渝",
-      "score": 8.5,
+      "score": 8.6,
       "note": "超棒的低成本驚悚電影，保證從頭到尾如坐針氈",
       "poster": "./img/movie/愛你致死不渝.webp",
       "tags": [
@@ -566,9 +566,9 @@
         "恐怖"
       ],
       "category": "westernMovies",
-      "elo": 1696.950837546719,
-      "games": 4,
-      "exported_score": 8.5
+      "elo": 1716.9563405891,
+      "games": 8,
+      "exported_score": 8.6
     },
     {
       "title": "北非諜影",
@@ -638,8 +638,8 @@
         "傳記"
       ],
       "category": "westernMovies",
-      "elo": 1679.2190280653394,
-      "games": 13,
+      "elo": 1672.1005059001354,
+      "games": 14,
       "exported_score": 8.4
     },
     {
@@ -657,6 +657,21 @@
       "exported_score": 8.4
     },
     {
+      "title": "不",
+      "score": 8.5,
+      "note": "喬登皮爾作品之中最喜歡的，題材就是很對到我的電波",
+      "poster": "./img/movie/不.webp",
+      "tags": [
+        "2022",
+        "科幻",
+        "驚悚"
+      ],
+      "category": "westernMovies",
+      "elo": 1701.1313306141785,
+      "games": 8,
+      "exported_score": 8.5
+    },
+    {
       "title": "科洛弗10號地窖",
       "score": 8.4,
       "note": "小成本的懸疑作品，女主角好漂亮",
@@ -672,8 +687,23 @@
       "exported_score": 8.4
     },
     {
+      "title": "後來，有個克里夫",
+      "score": 8.4,
+      "note": "喜歡這部片的氛圍，順暢、直白、過癮",
+      "poster": "./img/movie/後來，有個克里夫.webp",
+      "tags": [
+        "2026",
+        "暴力",
+        "劇情"
+      ],
+      "category": "westernMovies",
+      "elo": 1678.3351655534761,
+      "games": 8,
+      "exported_score": 8.4
+    },
+    {
       "title": "阿凡達",
-      "score": 8.3,
+      "score": 8.2,
       "note": "小學六年級到電影院感受電影工業的驚奇，至今難忘，後面兩部不重要",
       "poster": "./img/movie/阿凡達.webp",
       "tags": [
@@ -681,9 +711,9 @@
         "冒險"
       ],
       "category": "westernMovies",
-      "elo": 1660.3136650332463,
-      "games": 3,
-      "exported_score": 8.3
+      "elo": 1648.6627138129672,
+      "games": 4,
+      "exported_score": 8.2
     },
     {
       "title": "屍樂園",
@@ -696,8 +726,8 @@
         "喜劇"
       ],
       "category": "westernMovies",
-      "elo": 1658.4417123415192,
-      "games": 16,
+      "elo": 1664.8285221235626,
+      "games": 17,
       "exported_score": 8.3
     },
     {
@@ -716,19 +746,19 @@
       "exported_score": 8.3
     },
     {
-      "title": "不",
-      "score": 8.4,
-      "note": "喬登皮爾作品之中最喜歡的，題材就是很對到我的電波",
-      "poster": "./img/movie/不.webp",
+      "title": "神秘河流",
+      "score": 8.3,
+      "note": "好看的懸疑警探片，氣氛沉重，演員都表現非常好",
+      "poster": "./img/movie/神秘河流.webp",
       "tags": [
-        "2022",
-        "科幻",
-        "驚悚"
+        "2003",
+        "懸疑",
+        "推理"
       ],
       "category": "westernMovies",
-      "elo": 1671.8511030571478,
+      "elo": 1656.5238763602615,
       "games": 2,
-      "exported_score": 8.4
+      "exported_score": 8.3
     },
     {
       "title": "醉後大丈夫",
@@ -864,20 +894,6 @@
       "exported_score": 8.2
     },
     {
-      "title": "臥底",
-      "score": 8.2,
-      "note": "非常精采的搶銀行警匪片，我心中的第一名。完全呈現出我之前看紙房子腦海中的期待，結果紙房子給了我無語",
-      "poster": "./img/movie/臥底.webp",
-      "tags": [
-        "2006",
-        "警匪"
-      ],
-      "category": "westernMovies",
-      "elo": 1635.0534274193697,
-      "games": 4,
-      "exported_score": 8.2
-    },
-    {
       "title": "模仿遊戲",
       "score": 8.2,
       "note": "天才傳記類型的戰爭片，看完也是淡淡的惆悵",
@@ -909,21 +925,6 @@
       "exported_score": 8.2
     },
     {
-      "title": "後來，有個克里夫",
-      "score": 8.3,
-      "note": "喜歡這部片的氛圍，順暢、直白、過癮",
-      "poster": "./img/movie/後來，有個克里夫.webp",
-      "tags": [
-        "2026",
-        "暴力",
-        "劇情"
-      ],
-      "category": "westernMovies",
-      "elo": 1667.2919974165343,
-      "games": 4,
-      "exported_score": 8.3
-    },
-    {
       "title": "滯留生",
       "score": 8.2,
       "note": "互相治癒的師生電影，輕鬆溫暖",
@@ -949,6 +950,20 @@
       "category": "westernMovies",
       "elo": 1638.3912625511996,
       "games": 14,
+      "exported_score": 8.2
+    },
+    {
+      "title": "年少時代",
+      "score": 8.2,
+      "note": "經歷12年拍攝的電影，很有意思，好看的家庭成長之旅",
+      "poster": "./img/movie/年少時代.webp",
+      "tags": [
+        "2014",
+        "劇情"
+      ],
+      "category": "westernMovies",
+      "elo": 1637.3926750500027,
+      "games": 3,
       "exported_score": 8.2
     },
     {
@@ -996,6 +1011,34 @@
       "exported_score": 8.2
     },
     {
+      "title": "野生狂廚",
+      "score": 8.2,
+      "note": "很棒的一部廚師傳記片，一點荒唐加上一點感動的成長故事",
+      "poster": "./img/movie/野生狂廚.webp",
+      "tags": [
+        "2026",
+        "傳記"
+      ],
+      "category": "westernMovies",
+      "elo": 1635.2061364107133,
+      "games": 3,
+      "exported_score": 8.2
+    },
+    {
+      "title": "臥底",
+      "score": 8.2,
+      "note": "非常精采的搶銀行警匪片，我心中的第一名。完全呈現出我之前看紙房子腦海中的期待，結果紙房子給了我無語",
+      "poster": "./img/movie/臥底.webp",
+      "tags": [
+        "2006",
+        "警匪"
+      ],
+      "category": "westernMovies",
+      "elo": 1635.0534274193697,
+      "games": 4,
+      "exported_score": 8.2
+    },
+    {
       "title": "黑色追緝令",
       "score": 8.2,
       "note": "環型敘事的始祖，超經典",
@@ -1011,21 +1054,6 @@
       "exported_score": 8.2
     },
     {
-      "title": "神秘河流",
-      "score": 8.3,
-      "note": "好看的懸疑警探片，氣氛沉重，演員都表現非常好",
-      "poster": "./img/movie/神秘河流.webp",
-      "tags": [
-        "2003",
-        "懸疑",
-        "推理"
-      ],
-      "category": "westernMovies",
-      "elo": 1656.5238763602615,
-      "games": 2,
-      "exported_score": 8.3
-    },
-    {
       "title": "異星入境",
       "score": 8.1,
       "note": "喜歡這種引起觀眾好奇心的科幻電影",
@@ -1039,37 +1067,6 @@
       "elo": 1628.9082675381028,
       "games": 14,
       "exported_score": 8.1
-    },
-    {
-      "title": "跟蹤",
-      "score": 8.0,
-      "note": "諾導的第一部長片，又一部低成本的好片，剪輯敘事就很有諾導的風格了，題材也非常有趣",
-      "poster": "./img/movie/跟蹤.webp",
-      "tags": [
-        "1998",
-        "劇情",
-        "懸疑",
-        "諾蘭"
-      ],
-      "category": "westernMovies",
-      "elo": 1600.1414855908588,
-      "games": 4,
-      "exported_score": 8.0
-    },
-    {
-      "title": "奪魂鋸",
-      "score": 8.0,
-      "note": "第一集真的是驚悚片的大經典，一定要看看",
-      "poster": "./img/movie/奪魂鋸.webp",
-      "tags": [
-        "2004",
-        "驚悚",
-        "經典"
-      ],
-      "category": "westernMovies",
-      "elo": 1599.8550963609734,
-      "games": 4,
-      "exported_score": 8.0
     },
     {
       "title": "何處是我朋友的家",
@@ -1101,18 +1098,35 @@
       "exported_score": 8.1
     },
     {
-      "title": "年少時代",
-      "score": 8.2,
-      "note": "經歷12年拍攝的電影，很有意思，好看的家庭成長之旅",
-      "poster": "./img/movie/年少時代.webp",
+      "title": "卡特教頭",
+      "score": 8.1,
+      "note": "經典的勵志片，會對人生充滿力量",
+      "poster": "./img/movie/卡特教頭.webp",
       "tags": [
-        "2014",
-        "劇情"
+        "2005",
+        "運動",
+        "勵志",
+        "傳記"
       ],
       "category": "westernMovies",
-      "elo": 1637.3926750500027,
-      "games": 3,
-      "exported_score": 8.2
+      "elo": 1622.1337763670026,
+      "games": 2,
+      "exported_score": 8.1
+    },
+    {
+      "title": "鋼鐵英雄",
+      "score": 8.1,
+      "note": "滿讚的一部戰爭片，畫面呈現得很慘烈寫實，而且現實故事比電影還扯",
+      "poster": "./img/movie/鋼鐵英雄.webp",
+      "tags": [
+        "2016",
+        "戰爭",
+        "傳記"
+      ],
+      "category": "westernMovies",
+      "elo": 1621.6195957586979,
+      "games": 2,
+      "exported_score": 8.1
     },
     {
       "title": "飛躍奇蹟",
@@ -1174,51 +1188,6 @@
       "exported_score": 8.0
     },
     {
-      "title": "卡特教頭",
-      "score": 8.1,
-      "note": "經典的勵志片，會對人生充滿力量",
-      "poster": "./img/movie/卡特教頭.webp",
-      "tags": [
-        "2005",
-        "運動",
-        "勵志",
-        "傳記"
-      ],
-      "category": "westernMovies",
-      "elo": 1622.1337763670026,
-      "games": 2,
-      "exported_score": 8.1
-    },
-    {
-      "title": "野生狂廚",
-      "score": 8.2,
-      "note": "很棒的一部廚師傳記片，一點荒唐加上一點感動的成長故事",
-      "poster": "./img/movie/野生狂廚.webp",
-      "tags": [
-        "2026",
-        "傳記"
-      ],
-      "category": "westernMovies",
-      "elo": 1635.2061364107133,
-      "games": 3,
-      "exported_score": 8.2
-    },
-    {
-      "title": "鋼鐵英雄",
-      "score": 8.1,
-      "note": "滿讚的一部戰爭片，畫面呈現得很慘烈寫實，而且現實故事比電影還扯",
-      "poster": "./img/movie/鋼鐵英雄.webp",
-      "tags": [
-        "2016",
-        "戰爭",
-        "傳記"
-      ],
-      "category": "westernMovies",
-      "elo": 1621.6195957586979,
-      "games": 2,
-      "exported_score": 8.1
-    },
-    {
       "title": "進擊的鼓手",
       "score": 8.0,
       "note": "不瘋魔不成活的代表片",
@@ -1249,6 +1218,20 @@
       "exported_score": 8.0
     },
     {
+      "title": "神鬼傳奇2",
+      "score": 8.0,
+      "note": "小時候的回憶，在電視上看好多次，而且只看過第二集，經典冒險片",
+      "poster": "./img/movie/神鬼傳奇2.webp",
+      "tags": [
+        "2001",
+        "冒險"
+      ],
+      "category": "westernMovies",
+      "elo": 1603.5693613619592,
+      "games": 3,
+      "exported_score": 8.0
+    },
+    {
       "title": "2012 ",
       "score": 8.0,
       "note": "經典末日電影，當時最讚的特效電影",
@@ -1264,6 +1247,20 @@
       "exported_score": 8.0
     },
     {
+      "title": "無名弒",
+      "score": 8.0,
+      "note": "心目中數一數二的爽片，一跟二都滿喜歡的，主角不是開無敵類型，反而看的更過癮",
+      "poster": "./img/movie/無名弒.webp",
+      "tags": [
+        "2021",
+        "動作"
+      ],
+      "category": "westernMovies",
+      "elo": 1602.5291755584396,
+      "games": 4,
+      "exported_score": 8.0
+    },
+    {
       "title": "高年級實習生",
       "score": 8.0,
       "note": "溫暖有趣的職場電影",
@@ -1275,6 +1272,51 @@
       "category": "westernMovies",
       "elo": 1602.3478574266387,
       "games": 14,
+      "exported_score": 8.0
+    },
+    {
+      "title": "怒海潛將",
+      "score": 8.0,
+      "note": "美國非裔海軍 Carl 的故事改編，勵志感人",
+      "poster": "./img/movie/怒海潛將.webp",
+      "tags": [
+        "2000",
+        "傳記"
+      ],
+      "category": "westernMovies",
+      "elo": 1601.8871737806858,
+      "games": 3,
+      "exported_score": 8.0
+    },
+    {
+      "title": "跟蹤",
+      "score": 8.0,
+      "note": "諾導的第一部長片，又一部低成本的好片，剪輯敘事就很有諾導的風格了，題材也非常有趣",
+      "poster": "./img/movie/跟蹤.webp",
+      "tags": [
+        "1998",
+        "劇情",
+        "懸疑",
+        "諾蘭"
+      ],
+      "category": "westernMovies",
+      "elo": 1600.1414855908588,
+      "games": 4,
+      "exported_score": 8.0
+    },
+    {
+      "title": "奪魂鋸",
+      "score": 8.0,
+      "note": "第一集真的是驚悚片的大經典，一定要看看",
+      "poster": "./img/movie/奪魂鋸.webp",
+      "tags": [
+        "2004",
+        "驚悚",
+        "經典"
+      ],
+      "category": "westernMovies",
+      "elo": 1599.8550963609734,
+      "games": 4,
       "exported_score": 8.0
     },
     {
@@ -1321,6 +1363,21 @@
       "exported_score": 8.0
     },
     {
+      "title": "亞果出任務",
+      "score": 8.0,
+      "note": "氣氛很好的政治劇情片，緊張感很強烈",
+      "poster": "./img/movie/亞果出任務.webp",
+      "tags": [
+        "2012",
+        "政治",
+        "劇情"
+      ],
+      "category": "westernMovies",
+      "elo": 1595.6864306284829,
+      "games": 4,
+      "exported_score": 8.0
+    },
+    {
       "title": "美麗境界",
       "score": 8.0,
       "note": "經典的天才傳記片，描寫天才人性的部分",
@@ -1346,20 +1403,6 @@
       ],
       "category": "westernMovies",
       "elo": 1590.8427198730822,
-      "games": 4,
-      "exported_score": 8.0
-    },
-    {
-      "title": "無名弒",
-      "score": 8.0,
-      "note": "心目中數一數二的爽片，一跟二都滿喜歡的，主角不是開無敵類型，反而看的更過癮",
-      "poster": "./img/movie/無名弒.webp",
-      "tags": [
-        "2021",
-        "動作"
-      ],
-      "category": "westernMovies",
-      "elo": 1602.5291755584396,
       "games": 4,
       "exported_score": 8.0
     },
@@ -1408,35 +1451,6 @@
       "exported_score": 7.9
     },
     {
-      "title": "怒海潛將",
-      "score": 8.0,
-      "note": "美國非裔海軍 Carl 的故事改編，勵志感人",
-      "poster": "./img/movie/怒海潛將.webp",
-      "tags": [
-        "2000",
-        "傳記"
-      ],
-      "category": "westernMovies",
-      "elo": 1601.8871737806858,
-      "games": 3,
-      "exported_score": 8.0
-    },
-    {
-      "title": "真愛一世情",
-      "score": 7.9,
-      "note": "背景為一戰時期，三兄弟一家的故事，精彩好看",
-      "poster": "./img/movie/真愛一世情.webp",
-      "tags": [
-        "1994",
-        "愛情",
-        "戰爭"
-      ],
-      "category": "westernMovies",
-      "elo": 1572.6681831264953,
-      "games": 3,
-      "exported_score": 7.9
-    },
-    {
       "title": "鳥人",
       "score": 7.9,
       "note": "很喜歡這部描寫演員不得志的心情",
@@ -1463,21 +1477,6 @@
       "elo": 1584.2147520400638,
       "games": 15,
       "exported_score": 7.9
-    },
-    {
-      "title": "亞果出任務",
-      "score": 8.0,
-      "note": "氣氛很好的政治劇情片，緊張感很強烈",
-      "poster": "./img/movie/亞果出任務.webp",
-      "tags": [
-        "2012",
-        "政治",
-        "劇情"
-      ],
-      "category": "westernMovies",
-      "elo": 1595.6864306284829,
-      "games": 4,
-      "exported_score": 8.0
     },
     {
       "title": "K星異客",
@@ -1549,6 +1548,21 @@
       "category": "westernMovies",
       "elo": 1574.2604603722991,
       "games": 13,
+      "exported_score": 7.9
+    },
+    {
+      "title": "真愛一世情",
+      "score": 7.9,
+      "note": "背景為一戰時期，三兄弟一家的故事，精彩好看",
+      "poster": "./img/movie/真愛一世情.webp",
+      "tags": [
+        "1994",
+        "愛情",
+        "戰爭"
+      ],
+      "category": "westernMovies",
+      "elo": 1572.6681831264953,
+      "games": 3,
       "exported_score": 7.9
     },
     {
@@ -1625,6 +1639,20 @@
       "exported_score": 7.8
     },
     {
+      "title": "時尚惡女：庫伊拉",
+      "score": 7.8,
+      "note": "應該是我最喜歡的迪士尼改編真人版電影，艾碼史東很適合這個角色",
+      "poster": "./img/movie/時尚惡女：庫伊拉.webp",
+      "tags": [
+        "2021",
+        "劇情"
+      ],
+      "category": "westernMovies",
+      "elo": 1562.289925467547,
+      "games": 3,
+      "exported_score": 7.8
+    },
+    {
       "title": "逃出絕命鎮",
       "score": 7.8,
       "note": "氣氛很讚的驚悚片，喬登·皮爾打出名號的作品",
@@ -1636,6 +1664,20 @@
       "category": "westernMovies",
       "elo": 1561.9975145702726,
       "games": 16,
+      "exported_score": 7.8
+    },
+    {
+      "title": "香水",
+      "score": 7.8,
+      "note": "小時候看被震憾到的一部，很值得看",
+      "poster": "./img/movie/香水.webp",
+      "tags": [
+        "2006",
+        "驚悚"
+      ],
+      "category": "westernMovies",
+      "elo": 1557.1660694135858,
+      "games": 3,
       "exported_score": 7.8
     },
     {
@@ -1665,6 +1707,37 @@
       "category": "westernMovies",
       "elo": 1556.0734890344422,
       "games": 12,
+      "exported_score": 7.8
+    },
+    {
+      "title": "絕命終結站",
+      "score": 7.8,
+      "note": "從小看到大的經典系列，小時候第一次看真的覺得很讚，1=血脈>3>2>4>5",
+      "poster": "./img/movie/絕命終結站.webp",
+      "tags": [
+        "2000",
+        "驚悚",
+        "經典"
+      ],
+      "category": "westernMovies",
+      "elo": 1555.0081845446668,
+      "games": 3,
+      "exported_score": 7.8
+    },
+    {
+      "title": "繼承人生",
+      "score": 7.8,
+      "note": "平淡的日常片，我滿喜歡這種家庭和解的電影",
+      "poster": "./img/movie/繼承人生.webp",
+      "tags": [
+        "2011",
+        "日常",
+        "家庭",
+        "溫馨"
+      ],
+      "category": "westernMovies",
+      "elo": 1554.8883881701163,
+      "games": 3,
       "exported_score": 7.8
     },
     {
@@ -1727,18 +1800,19 @@
       "exported_score": 7.8
     },
     {
-      "title": "神鬼傳奇2",
-      "score": 8.0,
-      "note": "小時候的回憶，在電視上看好多次，而且只看過第二集，經典冒險片",
-      "poster": "./img/movie/神鬼傳奇2.webp",
+      "title": "關鍵少數",
+      "score": 7.8,
+      "note": "很喜歡這種歷史傳記電影，好看",
+      "poster": "./img/movie/關鍵少數.webp",
       "tags": [
-        "2001",
-        "冒險"
+        "2016",
+        "傳記",
+        "勵志"
       ],
       "category": "westernMovies",
-      "elo": 1603.5693613619592,
-      "games": 3,
-      "exported_score": 8.0
+      "elo": 1560.0,
+      "games": 0,
+      "exported_score": 7.8
     },
     {
       "title": "綠色奇蹟",
@@ -1754,20 +1828,6 @@
       "elo": 1549.5941561716243,
       "games": 14,
       "exported_score": 7.7
-    },
-    {
-      "title": "時尚惡女：庫伊拉",
-      "score": 7.8,
-      "note": "應該是我最喜歡的迪士尼改編真人版電影，艾碼史東很適合這個角色",
-      "poster": "./img/movie/時尚惡女：庫伊拉.webp",
-      "tags": [
-        "2021",
-        "劇情"
-      ],
-      "category": "westernMovies",
-      "elo": 1562.289925467547,
-      "games": 3,
-      "exported_score": 7.8
     },
     {
       "title": "班傑明的奇幻旅程",
@@ -1799,19 +1859,19 @@
       "exported_score": 7.7
     },
     {
-      "title": "十二怒漢",
-      "score": 7.6,
-      "note": "畫面調度以及劇本都很厲害的一部低成本思辨電影，不愧是經典",
-      "poster": "./img/movie/十二怒漢.webp",
+      "title": "追殺比爾",
+      "score": 7.7,
+      "note": "小時候跟爸爸在電視上看的，暴力美學真的是經典",
+      "poster": "./img/movie/追殺比爾.webp",
       "tags": [
-        "1957",
-        "劇情",
-        "法律"
+        "2003",
+        "動作",
+        "昆丁"
       ],
       "category": "westernMovies",
-      "elo": 1529.1624547664003,
+      "elo": 1545.0887918765907,
       "games": 4,
-      "exported_score": 7.6
+      "exported_score": 7.7
     },
     {
       "title": "賭王之王",
@@ -1828,51 +1888,6 @@
       "exported_score": 7.7
     },
     {
-      "title": "繼承人生",
-      "score": 7.8,
-      "note": "平淡的日常片，我滿喜歡這種家庭和解的電影",
-      "poster": "./img/movie/繼承人生.webp",
-      "tags": [
-        "2011",
-        "日常",
-        "家庭",
-        "溫馨"
-      ],
-      "category": "westernMovies",
-      "elo": 1554.8883881701163,
-      "games": 3,
-      "exported_score": 7.8
-    },
-    {
-      "title": "王牌冤家",
-      "score": 7.5,
-      "note": "有創意又有意思的愛情電影，支線也很好看，卡司很強，演員們都好年輕。",
-      "poster": "./img/movie/王牌冤家.webp",
-      "tags": [
-        "2004",
-        "愛情",
-        "科幻"
-      ],
-      "category": "westernMovies",
-      "elo": 1509.4882656601505,
-      "games": 2,
-      "exported_score": 7.5
-    },
-    {
-      "title": "香水",
-      "score": 7.8,
-      "note": "小時候看被震憾到的一部，很值得看",
-      "poster": "./img/movie/香水.webp",
-      "tags": [
-        "2006",
-        "驚悚"
-      ],
-      "category": "westernMovies",
-      "elo": 1557.1660694135858,
-      "games": 3,
-      "exported_score": 7.8
-    },
-    {
       "title": "神鬼獵人",
       "score": 7.7,
       "note": "皮卡丘值得一座奧斯卡，很不錯的一部劇情本，很酷",
@@ -1884,6 +1899,20 @@
       "category": "westernMovies",
       "elo": 1537.3382548387392,
       "games": 12,
+      "exported_score": 7.7
+    },
+    {
+      "title": "遊戲夜殺必死",
+      "score": 7.7,
+      "note": "很有意思的推理喜劇，還有反轉也有點意思",
+      "poster": "./img/movie/遊戲夜殺必死.webp",
+      "tags": [
+        "2018",
+        "喜劇"
+      ],
+      "category": "westernMovies",
+      "elo": 1537.0846087262087,
+      "games": 4,
       "exported_score": 7.7
     },
     {
@@ -1946,6 +1975,21 @@
       "exported_score": 7.7
     },
     {
+      "title": "十二怒漢",
+      "score": 7.6,
+      "note": "畫面調度以及劇本都很厲害的一部低成本思辨電影，不愧是經典",
+      "poster": "./img/movie/十二怒漢.webp",
+      "tags": [
+        "1957",
+        "劇情",
+        "法律"
+      ],
+      "category": "westernMovies",
+      "elo": 1529.1624547664003,
+      "games": 4,
+      "exported_score": 7.6
+    },
+    {
       "title": "豪情四兄弟",
       "score": 7.6,
       "note": "美國少年監獄片，沉重但非常精采",
@@ -1976,21 +2020,6 @@
       "exported_score": 7.6
     },
     {
-      "title": "絕命終結站",
-      "score": 7.8,
-      "note": "從小看到大的經典系列，小時候第一次看真的覺得很讚，1=血脈>3>2>4>5",
-      "poster": "./img/movie/絕命終結站.webp",
-      "tags": [
-        "2000",
-        "驚悚",
-        "經典"
-      ],
-      "category": "westernMovies",
-      "elo": 1555.0081845446668,
-      "games": 3,
-      "exported_score": 7.8
-    },
-    {
       "title": "暫時停止呼吸",
       "score": 7.6,
       "note": "氣氛設計的很到位，密室緊張感強烈的佳作",
@@ -2004,20 +2033,6 @@
       "elo": 1526.062832289566,
       "games": 10,
       "exported_score": 7.6
-    },
-    {
-      "title": "遊戲夜殺必死",
-      "score": 7.7,
-      "note": "很有意思的推理喜劇，還有反轉也有點意思",
-      "poster": "./img/movie/遊戲夜殺必死.webp",
-      "tags": [
-        "2018",
-        "喜劇"
-      ],
-      "category": "westernMovies",
-      "elo": 1537.0846087262087,
-      "games": 4,
-      "exported_score": 7.7
     },
     {
       "title": "刺激驚爆點",
@@ -2091,21 +2106,6 @@
       "exported_score": 7.6
     },
     {
-      "title": "追殺比爾",
-      "score": 7.7,
-      "note": "小時候跟爸爸在電視上看的，暴力美學真的是經典",
-      "poster": "./img/movie/追殺比爾.webp",
-      "tags": [
-        "2003",
-        "動作",
-        "昆丁"
-      ],
-      "category": "westernMovies",
-      "elo": 1545.0887918765907,
-      "games": 4,
-      "exported_score": 7.7
-    },
-    {
       "title": "罪人",
       "score": 7.6,
       "note": "音樂非常讚，前半的氣氛也非常好，不過後半風格大變我沒那麼喜歡，整體非常值得一看",
@@ -2162,6 +2162,21 @@
       "elo": 1510.309951467496,
       "games": 13,
       "exported_score": 7.6
+    },
+    {
+      "title": "王牌冤家",
+      "score": 7.5,
+      "note": "有創意又有意思的愛情電影，支線也很好看，卡司很強，演員們都好年輕。",
+      "poster": "./img/movie/王牌冤家.webp",
+      "tags": [
+        "2004",
+        "愛情",
+        "科幻"
+      ],
+      "category": "westernMovies",
+      "elo": 1509.4882656601505,
+      "games": 2,
+      "exported_score": 7.5
     },
     {
       "title": "水底情深",
@@ -2397,20 +2412,6 @@
       "exported_score": 7.5
     },
     {
-      "title": "機密真相",
-      "score": 7.4,
-      "note": "有關飛機失事程序判決的電影，還不錯看",
-      "poster": "./img/movie/機密真相.webp",
-      "tags": [
-        "2012",
-        "劇情"
-      ],
-      "category": "westernMovies",
-      "elo": 1487.871907309047,
-      "games": 3,
-      "exported_score": 7.4
-    },
-    {
       "title": "終極追殺令",
       "score": 7.4,
       "note": "非常經典的電影，充滿衝突矛盾的複雜情感",
@@ -2450,6 +2451,34 @@
       "category": "westernMovies",
       "elo": 1488.861559345498,
       "games": 12,
+      "exported_score": 7.4
+    },
+    {
+      "title": "機密真相",
+      "score": 7.4,
+      "note": "有關飛機失事程序判決的電影，還不錯看",
+      "poster": "./img/movie/機密真相.webp",
+      "tags": [
+        "2012",
+        "劇情"
+      ],
+      "category": "westernMovies",
+      "elo": 1487.871907309047,
+      "games": 3,
+      "exported_score": 7.4
+    },
+    {
+      "title": "惡靈古堡爆發夜",
+      "score": 7.4,
+      "note": "還不錯的喪屍電影，惡靈古堡起源故事，劇情直線簡單",
+      "poster": "./img/movie/惡靈古堡爆發夜.webp",
+      "tags": [
+        "2026",
+        "恐怖"
+      ],
+      "category": "westernMovies",
+      "elo": 1487.6078915221403,
+      "games": 3,
       "exported_score": 7.4
     },
     {
@@ -2538,6 +2567,20 @@
       "exported_score": 7.4
     },
     {
+      "title": "情感的價值",
+      "score": 7.4,
+      "note": "來自挪威的家庭劇情電影，探討的是家庭創傷與和解，節奏稍慢，但是將情感拍攝的很細膩、真摯，推薦",
+      "poster": "./img/movie/情感的價值.webp",
+      "tags": [
+        "2025",
+        "劇情"
+      ],
+      "category": "westernMovies",
+      "elo": 1480.0,
+      "games": 12,
+      "exported_score": 7.4
+    },
+    {
       "title": "歌喉讚",
       "score": 7.4,
       "note": "第一集真的不錯看，輕鬆歡樂，Anna Kendrick 粉狂喜，但後面有點為出而出，1>2>3",
@@ -2553,20 +2596,6 @@
       "exported_score": 7.4
     },
     {
-      "title": "情感的價值",
-      "score": 7.4,
-      "note": "來自挪威的家庭劇情電影，探討的是家庭創傷與和解，節奏稍慢，但是將情感拍攝的很細膩、真摯，推薦",
-      "poster": "./img/movie/情感的價值.webp",
-      "tags": [
-        "2025",
-        "劇情"
-      ],
-      "category": "westernMovies",
-      "elo": 1480.0,
-      "games": 12,
-      "exported_score": 7.4
-    },
-    {
       "title": "空中監獄",
       "score": 7.4,
       "note": "小時候電影台常播的經典動作片，凱吉必看經典",
@@ -2579,21 +2608,6 @@
       "elo": 1477.3920589556055,
       "games": 13,
       "exported_score": 7.4
-    },
-    {
-      "title": "老娘叫譚雅",
-      "score": 7.3,
-      "note": "花式滑冰選手譚雅·哈丁的人生故事，黑色幽默風格的傳記電影",
-      "poster": "./img/movie/老娘叫譚雅.webp",
-      "tags": [
-        "2017",
-        "運動",
-        "傳記"
-      ],
-      "category": "westernMovies",
-      "elo": 1463.3420156754848,
-      "games": 3,
-      "exported_score": 7.3
     },
     {
       "title": "記憶拼圖",
@@ -2637,20 +2651,6 @@
       "category": "westernMovies",
       "elo": 1474.2478273817726,
       "games": 15,
-      "exported_score": 7.4
-    },
-    {
-      "title": "惡靈古堡爆發夜",
-      "score": 7.4,
-      "note": "還不錯的喪屍電影，惡靈古堡起源故事，劇情直線簡單",
-      "poster": "./img/movie/惡靈古堡爆發夜.webp",
-      "tags": [
-        "2026",
-        "恐怖"
-      ],
-      "category": "westernMovies",
-      "elo": 1487.6078915221403,
-      "games": 3,
       "exported_score": 7.4
     },
     {
@@ -2726,17 +2726,17 @@
       "exported_score": 7.3
     },
     {
-      "title": "愛的萬物論",
+      "title": "阿拉斯加之死",
       "score": 7.3,
-      "note": "史蒂芬·霍金的人生故事，電影著墨較多在他的感情生活",
-      "poster": "./img/movie/愛的萬物論.webp",
+      "note": "有意思的出世電影，只是有點沒 get 到",
+      "poster": "./img/movie/阿拉斯加之死.webp",
       "tags": [
-        "2014",
-        "傳記"
+        "2007",
+        "劇情"
       ],
       "category": "westernMovies",
-      "elo": 1453.6432655356884,
-      "games": 3,
+      "elo": 1467.1928234818683,
+      "games": 2,
       "exported_score": 7.3
     },
     {
@@ -2752,6 +2752,21 @@
       "category": "westernMovies",
       "elo": 1464.8693749395832,
       "games": 13,
+      "exported_score": 7.3
+    },
+    {
+      "title": "老娘叫譚雅",
+      "score": 7.3,
+      "note": "花式滑冰選手譚雅·哈丁的人生故事，黑色幽默風格的傳記電影",
+      "poster": "./img/movie/老娘叫譚雅.webp",
+      "tags": [
+        "2017",
+        "運動",
+        "傳記"
+      ],
+      "category": "westernMovies",
+      "elo": 1463.3420156754848,
+      "games": 3,
       "exported_score": 7.3
     },
     {
@@ -2798,6 +2813,20 @@
       "category": "westernMovies",
       "elo": 1460.0,
       "games": 12,
+      "exported_score": 7.3
+    },
+    {
+      "title": "美國隊長",
+      "score": 7.3,
+      "note": "美國隊長系列都算不錯，2>3>1",
+      "poster": "./img/movie/美國隊長.webp",
+      "tags": [
+        "2011",
+        "英雄"
+      ],
+      "category": "westernMovies",
+      "elo": 1459.556463279912,
+      "games": 4,
       "exported_score": 7.3
     },
     {
@@ -2858,17 +2887,17 @@
       "exported_score": 7.3
     },
     {
-      "title": "阿拉斯加之死",
+      "title": "愛的萬物論",
       "score": 7.3,
-      "note": "有意思的出世電影，只是有點沒 get 到",
-      "poster": "./img/movie/阿拉斯加之死.webp",
+      "note": "史蒂芬·霍金的人生故事，電影著墨較多在他的感情生活",
+      "poster": "./img/movie/愛的萬物論.webp",
       "tags": [
-        "2007",
-        "劇情"
+        "2014",
+        "傳記"
       ],
       "category": "westernMovies",
-      "elo": 1467.1928234818683,
-      "games": 2,
+      "elo": 1453.6432655356884,
+      "games": 3,
       "exported_score": 7.3
     },
     {
@@ -2930,20 +2959,6 @@
       "exported_score": 7.2
     },
     {
-      "title": "美國隊長",
-      "score": 7.3,
-      "note": "美國隊長系列都算不錯，2>3>1",
-      "poster": "./img/movie/美國隊長.webp",
-      "tags": [
-        "2011",
-        "英雄"
-      ],
-      "category": "westernMovies",
-      "elo": 1459.556463279912,
-      "games": 4,
-      "exported_score": 7.3
-    },
-    {
       "title": "天菜大廚",
       "score": 7.2,
       "note": "布萊德利·庫柏的一部關於廚房生活的電影，還不錯不過稍微沒記憶點。",
@@ -2956,6 +2971,21 @@
       "category": "westernMovies",
       "elo": 1446.447882010093,
       "games": 3,
+      "exported_score": 7.2
+    },
+    {
+      "title": "揭密日",
+      "score": 7.2,
+      "note": "概念不錯，但劇本不太好，愛蜜莉布朗演得超好",
+      "poster": "./img/movie/揭密日.webp",
+      "tags": [
+        "2026",
+        "懸疑",
+        "動作"
+      ],
+      "category": "westernMovies",
+      "elo": 1444.7209705072012,
+      "games": 4,
       "exported_score": 7.2
     },
     {
@@ -3061,33 +3091,17 @@
       "exported_score": 7.2
     },
     {
-      "title": "重擊人生",
-      "score": 7.0,
-      "note": "綜合格鬥冠軍馬克·柯爾的傳記電影，偏平淡真實，片中一些鏡頭壓迫感滿強的",
-      "poster": "./img/movie/重擊人生.webp",
-      "tags": [
-        "2025",
-        "傳記",
-        "運動"
-      ],
-      "category": "westernMovies",
-      "elo": 1404.9501085890527,
-      "games": 3,
-      "exported_score": 7.0
-    },
-    {
-      "title": "揭密日",
+      "title": "微笑2",
       "score": 7.2,
-      "note": "概念不錯，但劇本不太好，愛蜜莉布朗演得超好",
-      "poster": "./img/movie/揭密日.webp",
+      "note": "中規中矩的恐怖片，鬼的設定上有點太強，可以製造很多幻覺太無恥了，jump scare 稍微有點多",
+      "poster": "./img/movie/微笑2.webp",
       "tags": [
-        "2026",
-        "懸疑",
-        "動作"
+        "2024",
+        "恐怖"
       ],
       "category": "westernMovies",
-      "elo": 1444.7209705072012,
-      "games": 4,
+      "elo": 1433.7678200478997,
+      "games": 3,
       "exported_score": 7.2
     },
     {
@@ -3193,20 +3207,6 @@
       "exported_score": 7.1
     },
     {
-      "title": "微笑2",
-      "score": 7.2,
-      "note": "中規中矩的恐怖片，鬼的設定上有點太強，可以製造很多幻覺太無恥了，jump scare 稍微有點多",
-      "poster": "./img/movie/微笑2.webp",
-      "tags": [
-        "2024",
-        "恐怖"
-      ],
-      "category": "westernMovies",
-      "elo": 1433.7678200478997,
-      "games": 3,
-      "exported_score": 7.2
-    },
-    {
       "title": "天能",
       "score": 7.1,
       "note": "可能是期待太高，所以看完覺得還好的一部，設定很厲害",
@@ -3277,6 +3277,21 @@
       "category": "westernMovies",
       "elo": 1406.6563379735062,
       "games": 13,
+      "exported_score": 7.0
+    },
+    {
+      "title": "重擊人生",
+      "score": 7.0,
+      "note": "綜合格鬥冠軍馬克·柯爾的傳記電影，偏平淡真實，片中一些鏡頭壓迫感滿強的",
+      "poster": "./img/movie/重擊人生.webp",
+      "tags": [
+        "2025",
+        "傳記",
+        "運動"
+      ],
+      "category": "westernMovies",
+      "elo": 1404.9501085890527,
+      "games": 3,
       "exported_score": 7.0
     },
     {
@@ -3409,6 +3424,20 @@
       "exported_score": 6.9
     },
     {
+      "title": "露西",
+      "score": 6.9,
+      "note": "真的很複雜的一部，有很好看的底子，但卻拍的很難看，可以只看預告就好的一部",
+      "poster": "./img/movie/露西.webp",
+      "tags": [
+        "2014",
+        "動作"
+      ],
+      "category": "westernMovies",
+      "elo": 1389.3690330703332,
+      "games": 3,
+      "exported_score": 6.9
+    },
+    {
       "title": "飛越杜鵑窩",
       "score": 6.9,
       "note": "經典老片，劇情還不錯，滿值得一看的作品",
@@ -3537,20 +3566,6 @@
       "elo": 1360.946025433194,
       "games": 13,
       "exported_score": 6.8
-    },
-    {
-      "title": "露西",
-      "score": 6.9,
-      "note": "真的很複雜的一部，有很好看的底子，但卻拍的很難看，可以只看預告就好的一部",
-      "poster": "./img/movie/露西.webp",
-      "tags": [
-        "2014",
-        "動作"
-      ],
-      "category": "westernMovies",
-      "elo": 1389.3690330703332,
-      "games": 3,
-      "exported_score": 6.9
     },
     {
       "title": "刺客聯盟",
@@ -3950,6 +3965,20 @@
       "exported_score": 6.3
     },
     {
+      "title": "恐怖角",
+      "score": 6.3,
+      "note": "滿詭異的復仇片，但是我不太喜歡，馬丁．史柯西斯真的很不對我的胃口",
+      "poster": "./img/movie/恐怖角.webp",
+      "tags": [
+        "1991",
+        "驚悚"
+      ],
+      "category": "westernMovies",
+      "elo": 1256.689891193351,
+      "games": 3,
+      "exported_score": 6.3
+    },
+    {
       "title": "自殺突擊隊",
       "score": 6.3,
       "note": "只看瑪格羅比的個人魅力，意義不明的一部",
@@ -4004,20 +4033,6 @@
       "elo": 1244.0261247910753,
       "games": 3,
       "exported_score": 6.2
-    },
-    {
-      "title": "恐怖角",
-      "score": 6.3,
-      "note": "滿詭異的復仇片，但是我不太喜歡，馬丁．史柯西斯真的很不對我的胃口",
-      "poster": "./img/movie/恐怖角.webp",
-      "tags": [
-        "1991",
-        "驚悚"
-      ],
-      "category": "westernMovies",
-      "elo": 1256.689891193351,
-      "games": 3,
-      "exported_score": 6.3
     },
     {
       "title": "尚氣與十環傳奇",
@@ -4156,13 +4171,13 @@
         "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1866.8827088754354,
-      "games": 3,
+      "elo": 1859.13218838559,
+      "games": 8,
       "exported_score": 9.3
     },
     {
       "title": "破地獄",
-      "score": 9.2,
+      "score": 9.1,
       "note": "近期最喜歡的香港電影，感動人心的殯葬題材",
       "poster": "./img/movie/破地獄.webp",
       "tags": [
@@ -4170,9 +4185,9 @@
         "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1832.485062791445,
-      "games": 6,
-      "exported_score": 9.2
+      "elo": 1822.8664669741602,
+      "games": 8,
+      "exported_score": 9.1
     },
     {
       "title": "大佛普拉斯",
@@ -4184,8 +4199,8 @@
         "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1830.2651750261284,
-      "games": 6,
+      "elo": 1833.9051663844778,
+      "games": 10,
       "exported_score": 9.2
     },
     {
@@ -4198,8 +4213,8 @@
         "溫馨"
       ],
       "category": "asiaMovies",
-      "elo": 1799.0787042749744,
-      "games": 13,
+      "elo": 1806.23345540741,
+      "games": 14,
       "exported_score": 9.0
     },
     {
@@ -4212,13 +4227,13 @@
         "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1796.2445757104747,
-      "games": 14,
+      "elo": 1802.5753604998145,
+      "games": 15,
       "exported_score": 9.0
     },
     {
       "title": "盲探",
-      "score": 9.0,
+      "score": 8.9,
       "note": "心中最佳的劉德華電影，人物塑造劇情都滿分",
       "poster": "./img/movie/盲探.webp",
       "tags": [
@@ -4226,9 +4241,9 @@
         "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1790.4130794048126,
-      "games": 4,
-      "exported_score": 9.0
+      "elo": 1788.3272146039783,
+      "games": 8,
+      "exported_score": 8.9
     },
     {
       "title": "小偷家族",
@@ -4240,8 +4255,8 @@
         "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1782.5269174320588,
-      "games": 14,
+      "elo": 1789.0631331182783,
+      "games": 16,
       "exported_score": 8.9
     },
     {
@@ -4268,8 +4283,8 @@
         "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1740.7417622200744,
-      "games": 13,
+      "elo": 1741.0049977451815,
+      "games": 15,
       "exported_score": 8.7
     },
     {
@@ -4282,8 +4297,8 @@
         "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1734.8821447599103,
-      "games": 4,
+      "elo": 1735.786260983666,
+      "games": 8,
       "exported_score": 8.7
     },
     {
@@ -4296,13 +4311,13 @@
         "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1728.3024168274103,
-      "games": 14,
+      "elo": 1715.6839362207534,
+      "games": 16,
       "exported_score": 8.6
     },
     {
       "title": "一屍到底",
-      "score": 8.6,
+      "score": 8.7,
       "note": "一定要撐到最後，反轉真的很厲害令人驚喜",
       "poster": "./img/movie/一屍到底.webp",
       "tags": [
@@ -4310,9 +4325,9 @@
         "懸疑"
       ],
       "category": "asiaMovies",
-      "elo": 1724.393044453961,
-      "games": 14,
-      "exported_score": 8.6
+      "elo": 1730.927720771851,
+      "games": 15,
+      "exported_score": 8.7
     },
     {
       "title": "我只是個計程車司機",
@@ -4352,8 +4367,8 @@
         "戰爭"
       ],
       "category": "asiaMovies",
-      "elo": 1678.1863203391326,
-      "games": 18,
+      "elo": 1672.1579427674983,
+      "games": 19,
       "exported_score": 8.4
     },
     {
@@ -4386,20 +4401,6 @@
       "exported_score": 8.3
     },
     {
-      "title": "小雁與吳愛麗",
-      "score": 8.1,
-      "note": "講述家庭創傷與和解的電影，臺灣電影難得有這種高度的劇本和張力",
-      "poster": "./img/movie/小雁與吳愛麗.webp",
-      "tags": [
-        "2024",
-        "劇情"
-      ],
-      "category": "asiaMovies",
-      "elo": 1616.788470851911,
-      "games": 3,
-      "exported_score": 8.1
-    },
-    {
       "title": "咒",
       "score": 8.2,
       "note": "我覺得臺灣最厲害的恐怖片，很值得一看",
@@ -4428,6 +4429,20 @@
       "exported_score": 8.1
     },
     {
+      "title": "小雁與吳愛麗",
+      "score": 8.1,
+      "note": "講述家庭創傷與和解的電影，臺灣電影難得有這種高度的劇本和張力",
+      "poster": "./img/movie/小雁與吳愛麗.webp",
+      "tags": [
+        "2024",
+        "劇情"
+      ],
+      "category": "asiaMovies",
+      "elo": 1616.788470851911,
+      "games": 3,
+      "exported_score": 8.1
+    },
+    {
       "title": "新宿事件",
       "score": 8.1,
       "note": "認真演戲的成龍黑道片",
@@ -4442,6 +4457,20 @@
       "exported_score": 8.1
     },
     {
+      "title": "哥吉拉-1.0",
+      "score": 8.0,
+      "note": "超好看，畫面很棒，劇情也可圈可點的一部，很愛",
+      "poster": "./img/movie/哥吉拉-1.0.webp",
+      "tags": [
+        "2023",
+        "災難"
+      ],
+      "category": "asiaMovies",
+      "elo": 1607.2556306660813,
+      "games": 3,
+      "exported_score": 8.0
+    },
+    {
       "title": "報告老師！怪怪怪怪物！",
       "score": 8.0,
       "note": "我覺得九把刀最好的一部電影，臺灣電影中非常少有的題材，但拍得完整性很高",
@@ -4454,20 +4483,6 @@
       "elo": 1606.6890388448567,
       "games": 13,
       "exported_score": 8.0
-    },
-    {
-      "title": "我的棋王爺爺",
-      "score": 7.9,
-      "note": "溫暖好看的一部電影，很喜歡導演利用象棋作為文本的一部份，融入象徵劇中的三位角色，也很喜歡導演隱隱想傳達，不同立場背景也能相互理解的意涵。劇本完整、演員表現很到位，台灣電影中很厲害的一部。",
-      "poster": "./img/movie/我的棋王爺爺.webp",
-      "tags": [
-        "2026",
-        "溫馨"
-      ],
-      "category": "asiaMovies",
-      "elo": 1575.9075413340765,
-      "games": 3,
-      "exported_score": 7.9
     },
     {
       "title": "墊底辣妹",
@@ -4485,20 +4500,6 @@
       "exported_score": 8.0
     },
     {
-      "title": "哥吉拉-1.0",
-      "score": 8.0,
-      "note": "超好看，畫面很棒，劇情也可圈可點的一部，很愛",
-      "poster": "./img/movie/哥吉拉-1.0.webp",
-      "tags": [
-        "2023",
-        "災難"
-      ],
-      "category": "asiaMovies",
-      "elo": 1607.2556306660813,
-      "games": 3,
-      "exported_score": 8.0
-    },
-    {
       "title": "桃姐",
       "score": 8.0,
       "note": "許鞍華的感人作品，很值得看",
@@ -4513,17 +4514,32 @@
       "exported_score": 8.0
     },
     {
-      "title": "緊急迫降",
+      "title": "失戀33天",
       "score": 7.9,
-      "note": "超級喜歡這部的設定，很精彩，有點飛機版屍速列車的感覺，可惜後半段稍稍矯情了一點，但整體還是非常喜歡",
-      "poster": "./img/movie/緊急迫降.webp",
+      "note": "小時候看的，我少數喜歡的中國愛情喜劇",
+      "poster": "./img/movie/失戀33天.webp",
       "tags": [
-        "2022",
-        "災難"
+        "2011",
+        "喜劇",
+        "愛情"
       ],
       "category": "asiaMovies",
-      "elo": 1571.4136206866217,
-      "games": 4,
+      "elo": 1581.1068817642722,
+      "games": 3,
+      "exported_score": 7.9
+    },
+    {
+      "title": "我的棋王爺爺",
+      "score": 7.9,
+      "note": "溫暖好看的一部電影，很喜歡導演利用象棋作為文本的一部份，融入象徵劇中的三位角色，也很喜歡導演隱隱想傳達，不同立場背景也能相互理解的意涵。劇本完整、演員表現很到位，台灣電影中很厲害的一部。",
+      "poster": "./img/movie/我的棋王爺爺.webp",
+      "tags": [
+        "2026",
+        "溫馨"
+      ],
+      "category": "asiaMovies",
+      "elo": 1575.9075413340765,
+      "games": 3,
       "exported_score": 7.9
     },
     {
@@ -4541,6 +4557,20 @@
       "exported_score": 7.9
     },
     {
+      "title": "緊急迫降",
+      "score": 7.9,
+      "note": "超級喜歡這部的設定，很精彩，有點飛機版屍速列車的感覺，可惜後半段稍稍矯情了一點，但整體還是非常喜歡",
+      "poster": "./img/movie/緊急迫降.webp",
+      "tags": [
+        "2022",
+        "災難"
+      ],
+      "category": "asiaMovies",
+      "elo": 1571.4136206866217,
+      "games": 4,
+      "exported_score": 7.9
+    },
+    {
       "title": "霍元甲",
       "score": 7.9,
       "note": "人物成長刻劃極佳，有深度的武打片",
@@ -4552,21 +4582,6 @@
       "category": "asiaMovies",
       "elo": 1570.924409160824,
       "games": 12,
-      "exported_score": 7.9
-    },
-    {
-      "title": "失戀33天",
-      "score": 7.9,
-      "note": "小時候看的，我少數喜歡的中國愛情喜劇",
-      "poster": "./img/movie/失戀33天.webp",
-      "tags": [
-        "2011",
-        "喜劇",
-        "愛情"
-      ],
-      "category": "asiaMovies",
-      "elo": 1581.1068817642722,
-      "games": 3,
       "exported_score": 7.9
     },
     {
@@ -4724,19 +4739,32 @@
       "exported_score": 7.6
     },
     {
-      "title": "愛上變身情人",
-      "score": 7.5,
-      "note": "有新意的一部戀愛電影，滿喜歡的，好喜歡韓孝周",
-      "poster": "./img/movie/愛上變身情人.webp",
+      "title": "運轉手之戀",
+      "score": 7.6,
+      "note": "計程車司機的戀愛故事，有趣的老電影",
+      "poster": "./img/movie/運轉手之戀.webp",
       "tags": [
-        "2015",
-        "戀愛",
-        "奇幻"
+        "2000",
+        "愛情"
       ],
       "category": "asiaMovies",
-      "elo": 1491.2488500952936,
-      "games": 4,
-      "exported_score": 7.5
+      "elo": 1516.550480024475,
+      "games": 3,
+      "exported_score": 7.6
+    },
+    {
+      "title": "魯冰花",
+      "score": 7.6,
+      "note": "經典臺灣電影，必看",
+      "poster": "./img/movie/魯冰花.webp",
+      "tags": [
+        "1989",
+        "經典"
+      ],
+      "category": "asiaMovies",
+      "elo": 1511.836935946302,
+      "games": 3,
+      "exported_score": 7.6
     },
     {
       "title": "大濛",
@@ -4767,20 +4795,6 @@
       "exported_score": 7.5
     },
     {
-      "title": "運轉手之戀",
-      "score": 7.6,
-      "note": "計程車司機的戀愛故事，有趣的老電影",
-      "poster": "./img/movie/運轉手之戀.webp",
-      "tags": [
-        "2000",
-        "愛情"
-      ],
-      "category": "asiaMovies",
-      "elo": 1516.550480024475,
-      "games": 3,
-      "exported_score": 7.6
-    },
-    {
       "title": "臥虎藏龍",
       "score": 7.5,
       "note": "拍的非常美，武打動作配下獲奧斯卡最佳原創電影配樂的鼓聲，真的很棒",
@@ -4792,48 +4806,6 @@
       "category": "asiaMovies",
       "elo": 1501.8366649315997,
       "games": 13,
-      "exported_score": 7.5
-    },
-    {
-      "title": "雞不可失",
-      "score": 7.5,
-      "note": "真的滿好笑的警匪搞笑片",
-      "poster": "./img/movie/雞不可失.webp",
-      "tags": [
-        "2019",
-        "喜劇"
-      ],
-      "category": "asiaMovies",
-      "elo": 1500.4520542983562,
-      "games": 13,
-      "exported_score": 7.5
-    },
-    {
-      "title": "暴雪",
-      "score": 7.4,
-      "note": "滿有意思的推理劇情，畫面好、氣氛也棒，如果再更深刻，驚喜感再強一點就更好了",
-      "poster": "./img/movie/暴雪.webp",
-      "tags": [
-        "2026",
-        "劇情"
-      ],
-      "category": "asiaMovies",
-      "elo": 1482.9762023336054,
-      "games": 3,
-      "exported_score": 7.4
-    },
-    {
-      "title": "KANO",
-      "score": 7.5,
-      "note": "日治時代背景的熱血運動電影，拍得很棒",
-      "poster": "./img/movie/KANO.webp",
-      "tags": [
-        "2014",
-        "劇情"
-      ],
-      "category": "asiaMovies",
-      "elo": 1497.8868617223607,
-      "games": 14,
       "exported_score": 7.5
     },
     {
@@ -4851,6 +4823,49 @@
       "exported_score": 7.5
     },
     {
+      "title": "雞不可失",
+      "score": 7.5,
+      "note": "真的滿好笑的警匪搞笑片",
+      "poster": "./img/movie/雞不可失.webp",
+      "tags": [
+        "2019",
+        "喜劇"
+      ],
+      "category": "asiaMovies",
+      "elo": 1500.4520542983562,
+      "games": 13,
+      "exported_score": 7.5
+    },
+    {
+      "title": "KANO",
+      "score": 7.5,
+      "note": "日治時代背景的熱血運動電影，拍得很棒",
+      "poster": "./img/movie/KANO.webp",
+      "tags": [
+        "2014",
+        "劇情"
+      ],
+      "category": "asiaMovies",
+      "elo": 1497.8868617223607,
+      "games": 14,
+      "exported_score": 7.5
+    },
+    {
+      "title": "愛上變身情人",
+      "score": 7.5,
+      "note": "有新意的一部戀愛電影，滿喜歡的，好喜歡韓孝周",
+      "poster": "./img/movie/愛上變身情人.webp",
+      "tags": [
+        "2015",
+        "戀愛",
+        "奇幻"
+      ],
+      "category": "asiaMovies",
+      "elo": 1491.2488500952936,
+      "games": 4,
+      "exported_score": 7.5
+    },
+    {
       "title": "雙瞳",
       "score": 7.4,
       "note": "結合科學真的很特別，大戰那段超級精采，印象深刻",
@@ -4865,18 +4880,18 @@
       "exported_score": 7.4
     },
     {
-      "title": "魯冰花",
-      "score": 7.6,
-      "note": "經典臺灣電影，必看",
-      "poster": "./img/movie/魯冰花.webp",
+      "title": "暴雪",
+      "score": 7.4,
+      "note": "滿有意思的推理劇情，畫面好、氣氛也棒，如果再更深刻，驚喜感再強一點就更好了",
+      "poster": "./img/movie/暴雪.webp",
       "tags": [
-        "1989",
-        "經典"
+        "2026",
+        "劇情"
       ],
       "category": "asiaMovies",
-      "elo": 1511.836935946302,
+      "elo": 1482.9762023336054,
       "games": 3,
-      "exported_score": 7.6
+      "exported_score": 7.4
     },
     {
       "title": "孤味",
@@ -5020,20 +5035,6 @@
       "exported_score": 7.2
     },
     {
-      "title": "瘋狂的賽車",
-      "score": 7.1,
-      "note": "荒謬的黑色幽默電影，很有趣的喜劇",
-      "poster": "./img/movie/瘋狂的賽車.webp",
-      "tags": [
-        "2009",
-        "喜劇"
-      ],
-      "category": "asiaMovies",
-      "elo": 1422.175327244305,
-      "games": 15,
-      "exported_score": 7.1
-    },
-    {
       "title": "超時空武士",
       "score": 7.2,
       "note": "有趣的低成本作品，前半節奏有點拖沓，但是後面越來越有趣，最後的決戰真的好精彩。",
@@ -5046,6 +5047,20 @@
       "elo": 1433.2626401318655,
       "games": 3,
       "exported_score": 7.2
+    },
+    {
+      "title": "瘋狂的賽車",
+      "score": 7.1,
+      "note": "荒謬的黑色幽默電影，很有趣的喜劇",
+      "poster": "./img/movie/瘋狂的賽車.webp",
+      "tags": [
+        "2009",
+        "喜劇"
+      ],
+      "category": "asiaMovies",
+      "elo": 1422.175327244305,
+      "games": 15,
+      "exported_score": 7.1
     },
     {
       "title": "艋舺",
@@ -5106,21 +5121,6 @@
       "exported_score": 7.0
     },
     {
-      "title": "藍色監獄",
-      "score": 7.0,
-      "note": "還不錯的真人版，潔世一跟繪心演得很不錯",
-      "poster": "./img/movie/藍色監獄.webp",
-      "tags": [
-        "2026",
-        "動漫",
-        "運動"
-      ],
-      "category": "asiaMovies",
-      "elo": 1392.4905698231807,
-      "games": 3,
-      "exported_score": 7.0
-    },
-    {
       "title": "變身機長 ",
       "score": 7.0,
       "note": "滿鬧的搞笑片，中規中矩吧，喜歡曹政爽的話一定要看",
@@ -5177,6 +5177,21 @@
       "exported_score": 7.0
     },
     {
+      "title": "藍色監獄",
+      "score": 7.0,
+      "note": "還不錯的真人版，潔世一跟繪心演得很不錯",
+      "poster": "./img/movie/藍色監獄.webp",
+      "tags": [
+        "2026",
+        "動漫",
+        "運動"
+      ],
+      "category": "asiaMovies",
+      "elo": 1392.4905698231807,
+      "games": 3,
+      "exported_score": 7.0
+    },
+    {
       "title": "聽說",
       "score": 7.0,
       "note": "雖然是愛情片，但多一個題材就能將故事說的不俗，推薦",
@@ -5219,20 +5234,6 @@
       "exported_score": 6.9
     },
     {
-      "title": "名偵探麻里子最悲慘的一天",
-      "score": 6.8,
-      "note": "該怎麼說呢，我不覺得它真的超級難看，但好看在哪也說不上來，就是一部不知道嗑了什麼的電影，相當莫名奇妙",
-      "poster": "./img/movie/名偵探麻里子最悲慘的一天.webp",
-      "tags": [
-        "2023",
-        "奇幻"
-      ],
-      "category": "asiaMovies",
-      "elo": 1352.278939340454,
-      "games": 2,
-      "exported_score": 6.8
-    },
-    {
       "title": "火遮眼",
       "score": 6.8,
       "note": "武打場面佔七成，打架畫面與鏡頭調度滿精采的，但是劇情很爛，配角的演技跟口條更爛",
@@ -5259,6 +5260,20 @@
       "category": "asiaMovies",
       "elo": 1355.2708617156281,
       "games": 14,
+      "exported_score": 6.8
+    },
+    {
+      "title": "名偵探麻里子最悲慘的一天",
+      "score": 6.8,
+      "note": "該怎麼說呢，我不覺得它真的超級難看，但好看在哪也說不上來，就是一部不知道嗑了什麼的電影，相當莫名奇妙",
+      "poster": "./img/movie/名偵探麻里子最悲慘的一天.webp",
+      "tags": [
+        "2023",
+        "奇幻"
+      ],
+      "category": "asiaMovies",
+      "elo": 1352.278939340454,
+      "games": 2,
       "exported_score": 6.8
     },
     {
@@ -5319,20 +5334,6 @@
       "exported_score": 6.7
     },
     {
-      "title": "悲情城市",
-      "score": 6.6,
-      "note": "台灣的經典老片，講述一家的興衰與時代的悲劇，略微沉悶",
-      "poster": "./img/movie/悲情城市.webp",
-      "tags": [
-        "1989",
-        "經典"
-      ],
-      "category": "asiaMovies",
-      "elo": 1323.1059286636203,
-      "games": 4,
-      "exported_score": 6.6
-    },
-    {
       "title": "牯嶺街少年殺人事件",
       "score": 6.6,
       "note": "楊德昌的經典之一，雖然老片很長且有點悶，但滿精彩的",
@@ -5373,6 +5374,20 @@
       "category": "asiaMovies",
       "elo": 1323.6933058530228,
       "games": 13,
+      "exported_score": 6.6
+    },
+    {
+      "title": "悲情城市",
+      "score": 6.6,
+      "note": "台灣的經典老片，講述一家的興衰與時代的悲劇，略微沉悶",
+      "poster": "./img/movie/悲情城市.webp",
+      "tags": [
+        "1989",
+        "經典"
+      ],
+      "category": "asiaMovies",
+      "elo": 1323.1059286636203,
+      "games": 4,
       "exported_score": 6.6
     },
     {
@@ -5432,21 +5447,6 @@
       "exported_score": 6.6
     },
     {
-      "title": "獵金遊戲",
-      "score": 6.4,
-      "note": "只靠劉德華魅力的一部，中國片真的很容易劇本尷尬，充滿幹片感",
-      "poster": "./img/movie/獵金遊戲.webp",
-      "tags": [
-        "2025",
-        "犯罪",
-        "劇情"
-      ],
-      "category": "asiaMovies",
-      "elo": 1289.3946178716155,
-      "games": 2,
-      "exported_score": 6.4
-    },
-    {
       "title": "罪後真相",
       "score": 6.5,
       "note": "沒什麼新意的推理電影，算中規中矩吧",
@@ -5503,6 +5503,36 @@
       "exported_score": 6.5
     },
     {
+      "title": "人潮洶湧",
+      "score": 6.4,
+      "note": "跟獵金遊戲的問題差不多，劇情笑點都尷尬，配樂來營造的笑點更是俗不可耐，幾個致敬港片的畫面和音樂，大概是唯一亮點",
+      "poster": "./img/movie/人潮洶湧.webp",
+      "tags": [
+        "2021",
+        "喜劇",
+        "犯罪"
+      ],
+      "category": "asiaMovies",
+      "elo": 1289.4169419994103,
+      "games": 2,
+      "exported_score": 6.4
+    },
+    {
+      "title": "獵金遊戲",
+      "score": 6.4,
+      "note": "只靠劉德華魅力的一部，中國片真的很容易劇本尷尬，充滿幹片感",
+      "poster": "./img/movie/獵金遊戲.webp",
+      "tags": [
+        "2025",
+        "犯罪",
+        "劇情"
+      ],
+      "category": "asiaMovies",
+      "elo": 1289.3946178716155,
+      "games": 2,
+      "exported_score": 6.4
+    },
+    {
       "title": "毒舌大狀",
       "score": 6.4,
       "note": "說教成份太重，角色太扁平，劇情也不夠突出，不要期待太高",
@@ -5545,18 +5575,17 @@
       "exported_score": 6.4
     },
     {
-      "title": "人潮洶湧",
+      "title": "台北追緝令",
       "score": 6.4,
-      "note": "跟獵金遊戲的問題差不多，劇情笑點都尷尬，配樂來營造的笑點更是俗不可耐，幾個致敬港片的畫面和音樂，大概是唯一亮點",
-      "poster": "./img/movie/人潮洶湧.webp",
+      "note": "滿尷尬的一部，真的滿難看的，露西的再更劣化版",
+      "poster": "./img/movie/台北追緝令.webp",
       "tags": [
-        "2021",
-        "喜劇",
-        "犯罪"
+        "2024",
+        "動作"
       ],
       "category": "asiaMovies",
-      "elo": 1289.4169419994103,
-      "games": 2,
+      "elo": 1278.833140141532,
+      "games": 4,
       "exported_score": 6.4
     },
     {
@@ -5614,34 +5643,6 @@
       "elo": 1267.6833158612108,
       "games": 13,
       "exported_score": 6.3
-    },
-    {
-      "title": "台北追緝令",
-      "score": 6.4,
-      "note": "滿尷尬的一部，真的滿難看的，露西的再更劣化版",
-      "poster": "./img/movie/台北追緝令.webp",
-      "tags": [
-        "2024",
-        "動作"
-      ],
-      "category": "asiaMovies",
-      "elo": 1278.833140141532,
-      "games": 4,
-      "exported_score": 6.4
-    },
-    {
-      "title": "告別的年代",
-      "score": 6.1,
-      "note": "風格讓我覺得很像王家衛的花樣年華，劇情真的很無聊，個人不太喜歡",
-      "poster": "./img/movie/告別的年代.webp",
-      "tags": [
-        "2026",
-        "劇情"
-      ],
-      "category": "asiaMovies",
-      "elo": 1217.2838271881926,
-      "games": 3,
-      "exported_score": 6.1
     },
     {
       "title": "西遊·降魔篇",
@@ -5755,6 +5756,20 @@
       "category": "asiaMovies",
       "elo": 1219.1825686794002,
       "games": 15,
+      "exported_score": 6.1
+    },
+    {
+      "title": "告別的年代",
+      "score": 6.1,
+      "note": "風格讓我覺得很像王家衛的花樣年華，劇情真的很無聊，個人不太喜歡",
+      "poster": "./img/movie/告別的年代.webp",
+      "tags": [
+        "2026",
+        "劇情"
+      ],
+      "category": "asiaMovies",
+      "elo": 1217.2838271881926,
+      "games": 3,
       "exported_score": 6.1
     },
     {
@@ -6570,7 +6585,7 @@
     },
     {
       "title": "鏈鋸人-蕾潔篇",
-      "score": 9.2,
+      "score": 9.1,
       "note": "文藝電影感丶戰鬥畫面跟音樂都超級棒，整部當成完整的作品看也完全沒問題",
       "poster": "./img/movie/鏈鋸人-蕾潔篇.webp",
       "tags": [
@@ -6579,9 +6594,9 @@
         "戀愛"
       ],
       "category": "animeMovies",
-      "elo": 1835.406320844026,
-      "games": 14,
-      "exported_score": 9.2
+      "elo": 1829.2635594942788,
+      "games": 15,
+      "exported_score": 9.1
     },
     {
       "title": "玩具總動員",
@@ -6628,7 +6643,7 @@
     },
     {
       "title": "聲之形",
-      "score": 8.5,
+      "score": 8.3,
       "note": "非常好看的動畫電影，讓人心情很沉重，講述負罪與救贖的故事。",
       "poster": "./img/movie/聲之形.webp",
       "tags": [
@@ -6637,9 +6652,9 @@
         "治癒"
       ],
       "category": "animeMovies",
-      "elo": 1692.1025622637376,
-      "games": 5,
-      "exported_score": 8.5
+      "elo": 1661.8326652485973,
+      "games": 8,
+      "exported_score": 8.3
     },
     {
       "title": "怪獸電力公司",
@@ -6652,8 +6667,8 @@
         "奇幻"
       ],
       "category": "animeMovies",
-      "elo": 1680.6151877445238,
-      "games": 14,
+      "elo": 1674.1674459703684,
+      "games": 15,
       "exported_score": 8.4
     },
     {
@@ -6716,21 +6731,6 @@
       "exported_score": 8.1
     },
     {
-      "title": "霍爾的移動城堡",
-      "score": 7.9,
-      "note": "喜歡這部的人物場景和美術，劇情還好，但是真的好有創意好酷",
-      "poster": "./img/movie/霍爾的移動城堡.webp",
-      "tags": [
-        "2004",
-        "奇幻",
-        "戰爭"
-      ],
-      "category": "animeMovies",
-      "elo": 1583.2113387970467,
-      "games": 4,
-      "exported_score": 7.9
-    },
-    {
       "title": "你的名字",
       "score": 8.0,
       "note": "新海誠畫面絢麗，純愛劇情",
@@ -6761,18 +6761,19 @@
       "exported_score": 8.0
     },
     {
-      "title": "蠟筆小新：搞怪遊樂園大冒險",
-      "score": 7.8,
-      "note": "邪惡的同性戀雙魔玩抽鬼牌，印象深刻",
-      "poster": "./img/movie/蠟筆小新：搞怪遊樂園大冒險.webp",
+      "title": "霍爾的移動城堡",
+      "score": 7.9,
+      "note": "喜歡這部的人物場景和美術，劇情還好，但是真的好有創意好酷",
+      "poster": "./img/movie/霍爾的移動城堡.webp",
       "tags": [
-        "1996",
-        "蠟筆小新"
+        "2004",
+        "奇幻",
+        "戰爭"
       ],
       "category": "animeMovies",
-      "elo": 1569.536308265098,
-      "games": 2,
-      "exported_score": 7.8
+      "elo": 1583.2113387970467,
+      "games": 4,
+      "exported_score": 7.9
     },
     {
       "title": "超人特攻隊 1~2",
@@ -6790,16 +6791,16 @@
       "exported_score": 7.9
     },
     {
-      "title": "蠟筆小新：Amigo！森巴入侵計畫",
+      "title": "蠟筆小新：搞怪遊樂園大冒險",
       "score": 7.8,
-      "note": "小時候看有點可怕，還滿驚悚的",
-      "poster": "./img/movie/蠟筆小新：Amigo！森巴入侵計畫.webp",
+      "note": "邪惡的同性戀雙魔玩抽鬼牌，印象深刻",
+      "poster": "./img/movie/蠟筆小新：搞怪遊樂園大冒險.webp",
       "tags": [
-        "2006",
+        "1996",
         "蠟筆小新"
       ],
       "category": "animeMovies",
-      "elo": 1558.400921366683,
+      "elo": 1569.536308265098,
       "games": 2,
       "exported_score": 7.8
     },
@@ -6832,32 +6833,18 @@
       "exported_score": 7.8
     },
     {
-      "title": "變身國王",
-      "score": 7.6,
-      "note": "高剛這角色真的像說漫才的，很好笑的經典迪士尼動畫",
-      "poster": "./img/movie/變身國王.webp",
+      "title": "蠟筆小新：Amigo！森巴入侵計畫",
+      "score": 7.8,
+      "note": "小時候看有點可怕，還滿驚悚的",
+      "poster": "./img/movie/蠟筆小新：Amigo！森巴入侵計畫.webp",
       "tags": [
-        "2000",
-        "搞笑"
-      ],
-      "category": "animeMovies",
-      "elo": 1516.151350643728,
-      "games": 3,
-      "exported_score": 7.6
-    },
-    {
-      "title": "蠟筆小新：不理不理王國的秘寶",
-      "score": 7.6,
-      "note": "跳舞那段很白痴，好笑",
-      "poster": "./img/movie/蠟筆小新：不理不理王國的秘寶.webp",
-      "tags": [
-        "1994",
+        "2006",
         "蠟筆小新"
       ],
       "category": "animeMovies",
-      "elo": 1524.8931737186967,
-      "games": 3,
-      "exported_score": 7.6
+      "elo": 1558.400921366683,
+      "games": 2,
+      "exported_score": 7.8
     },
     {
       "title": "海底總動員",
@@ -6872,6 +6859,20 @@
       "elo": 1544.4598075745992,
       "games": 14,
       "exported_score": 7.7
+    },
+    {
+      "title": "蠟筆小新：不理不理王國的秘寶",
+      "score": 7.6,
+      "note": "跳舞那段很白痴，好笑",
+      "poster": "./img/movie/蠟筆小新：不理不理王國的秘寶.webp",
+      "tags": [
+        "1994",
+        "蠟筆小新"
+      ],
+      "category": "animeMovies",
+      "elo": 1524.8931737186967,
+      "games": 3,
+      "exported_score": 7.6
     },
     {
       "title": "跳躍吧時空少女",
@@ -6903,6 +6904,20 @@
       "exported_score": 7.6
     },
     {
+      "title": "變身國王",
+      "score": 7.6,
+      "note": "高剛這角色真的像說漫才的，很好笑的經典迪士尼動畫",
+      "poster": "./img/movie/變身國王.webp",
+      "tags": [
+        "2000",
+        "搞笑"
+      ],
+      "category": "animeMovies",
+      "elo": 1516.151350643728,
+      "games": 3,
+      "exported_score": 7.6
+    },
+    {
       "title": "蠟筆小新：3分鐘百變大進擊",
       "score": 7.5,
       "note": "我很喜歡這部，小時候在電腦上用PPS看的",
@@ -6913,6 +6928,20 @@
       ],
       "category": "animeMovies",
       "elo": 1509.7430678944322,
+      "games": 3,
+      "exported_score": 7.5
+    },
+    {
+      "title": "蠟筆小新：風起雲湧 光榮燒肉之路",
+      "score": 7.5,
+      "note": "超經典的一部，更愛你了",
+      "poster": "./img/movie/蠟筆小新：風起雲湧 光榮燒肉之路.webp",
+      "tags": [
+        "2003",
+        "蠟筆小新"
+      ],
+      "category": "animeMovies",
+      "elo": 1499.0408291949318,
       "games": 3,
       "exported_score": 7.5
     },
@@ -6946,18 +6975,18 @@
       "exported_score": 7.4
     },
     {
-      "title": "蠟筆小新：風起雲湧 光榮燒肉之路",
-      "score": 7.5,
-      "note": "超經典的一部，更愛你了",
-      "poster": "./img/movie/蠟筆小新：風起雲湧 光榮燒肉之路.webp",
+      "title": "螢火蟲之墓",
+      "score": 7.3,
+      "note": "大學才看這部，還是會有陰影，沉重到不想再看一次",
+      "poster": "./img/movie/螢火蟲之墓.webp",
       "tags": [
-        "2003",
-        "蠟筆小新"
+        "2005",
+        "歷史"
       ],
       "category": "animeMovies",
-      "elo": 1499.0408291949318,
-      "games": 3,
-      "exported_score": 7.5
+      "elo": 1469.2672695031595,
+      "games": 12,
+      "exported_score": 7.3
     },
     {
       "title": "蠟筆小新：電擊！豬蹄大作戰",
@@ -6974,20 +7003,6 @@
       "exported_score": 7.3
     },
     {
-      "title": "螢火蟲之墓",
-      "score": 7.3,
-      "note": "大學才看這部，還是會有陰影，沉重到不想再看一次",
-      "poster": "./img/movie/螢火蟲之墓.webp",
-      "tags": [
-        "2005",
-        "歷史"
-      ],
-      "category": "animeMovies",
-      "elo": 1469.2672695031595,
-      "games": 12,
-      "exported_score": 7.3
-    },
-    {
       "title": "冰雪奇緣 1~2",
       "score": 7.3,
       "note": "畫面漂亮、音樂好聽，開始靠向女性主義主題的迪士尼，1>2",
@@ -6999,34 +7014,6 @@
       "elo": 1458.199721451087,
       "games": 13,
       "exported_score": 7.3
-    },
-    {
-      "title": "吉伊卡哇人魚島的秘密",
-      "score": 7.2,
-      "note": "還可以，微微黑暗一如既往的維持吉伊卡哇的基調，但我覺得不夠好",
-      "poster": "./img/movie/吉伊卡哇人魚島的秘密.webp",
-      "tags": [
-        "2026",
-        "獵奇"
-      ],
-      "category": "animeMovies",
-      "elo": 1438.230390608842,
-      "games": 3,
-      "exported_score": 7.2
-    },
-    {
-      "title": "蠟筆小新：風起雲湧的叢林冒險",
-      "score": 7.2,
-      "note": "小新每次都不放開控制器",
-      "poster": "./img/movie/蠟筆小新：風起雲湧的叢林冒險.webp",
-      "tags": [
-        "2000",
-        "蠟筆小新"
-      ],
-      "category": "animeMovies",
-      "elo": 1437.9890046834594,
-      "games": 3,
-      "exported_score": 7.2
     },
     {
       "title": "100公尺",
@@ -7085,6 +7072,49 @@
       "exported_score": 7.2
     },
     {
+      "title": "吉伊卡哇人魚島的秘密",
+      "score": 7.2,
+      "note": "還可以，微微黑暗一如既往的維持吉伊卡哇的基調，但我覺得不夠好",
+      "poster": "./img/movie/吉伊卡哇人魚島的秘密.webp",
+      "tags": [
+        "2026",
+        "獵奇"
+      ],
+      "category": "animeMovies",
+      "elo": 1438.230390608842,
+      "games": 3,
+      "exported_score": 7.2
+    },
+    {
+      "title": "蠟筆小新：風起雲湧的叢林冒險",
+      "score": 7.2,
+      "note": "小新每次都不放開控制器",
+      "poster": "./img/movie/蠟筆小新：風起雲湧的叢林冒險.webp",
+      "tags": [
+        "2000",
+        "蠟筆小新"
+      ],
+      "category": "animeMovies",
+      "elo": 1437.9890046834594,
+      "games": 3,
+      "exported_score": 7.2
+    },
+    {
+      "title": "崖上的波妞",
+      "score": 7.2,
+      "note": "很可愛童趣的一部",
+      "poster": "./img/movie/崖上的波妞.webp",
+      "tags": [
+        "2008",
+        "劇情",
+        "奇幻"
+      ],
+      "category": "animeMovies",
+      "elo": 1434.9498978511763,
+      "games": 3,
+      "exported_score": 7.2
+    },
+    {
       "title": "馴龍高手",
       "score": 7.2,
       "note": "最愛第一集，真人版也不錯，全系列都值得看",
@@ -7111,6 +7141,35 @@
       "elo": 1430.0877985576374,
       "games": 13,
       "exported_score": 7.2
+    },
+    {
+      "title": "荒野機器人",
+      "score": 7.1,
+      "note": "夢工廠佳作，畫面精緻漂亮，劇情也是上乘的好電影",
+      "poster": "./img/movie/荒野機器人.webp",
+      "tags": [
+        "2024",
+        "劇情",
+        "科幻"
+      ],
+      "category": "animeMovies",
+      "elo": 1418.9781992423202,
+      "games": 13,
+      "exported_score": 7.1
+    },
+    {
+      "title": "蜘蛛人：新宇宙",
+      "score": 7.1,
+      "note": "看完沒有什麼記憶點，但是記得整體很不錯",
+      "poster": "./img/movie/蜘蛛人：新宇宙.webp",
+      "tags": [
+        "2018",
+        "劇情"
+      ],
+      "category": "animeMovies",
+      "elo": 1416.2457569749506,
+      "games": 14,
+      "exported_score": 7.1
     },
     {
       "title": "北極百貨的秋乃小姐",
@@ -7143,35 +7202,6 @@
       "exported_score": 7.1
     },
     {
-      "title": "荒野機器人",
-      "score": 7.1,
-      "note": "夢工廠佳作，畫面精緻漂亮，劇情也是上乘的好電影",
-      "poster": "./img/movie/荒野機器人.webp",
-      "tags": [
-        "2024",
-        "劇情",
-        "科幻"
-      ],
-      "category": "animeMovies",
-      "elo": 1418.9781992423202,
-      "games": 13,
-      "exported_score": 7.1
-    },
-    {
-      "title": "蜘蛛人：新宇宙",
-      "score": 7.1,
-      "note": "看完沒有什麼記憶點，但是記得整體很不錯",
-      "poster": "./img/movie/蜘蛛人：新宇宙.webp",
-      "tags": [
-        "2018",
-        "劇情"
-      ],
-      "category": "animeMovies",
-      "elo": 1416.2457569749506,
-      "games": 14,
-      "exported_score": 7.1
-    },
-    {
       "title": "瓦力",
       "score": 7.0,
       "note": "沒有台詞，但是很有意思的末日電影",
@@ -7186,21 +7216,6 @@
       "exported_score": 7.0
     },
     {
-      "title": "崖上的波妞",
-      "score": 7.2,
-      "note": "很可愛童趣的一部",
-      "poster": "./img/movie/崖上的波妞.webp",
-      "tags": [
-        "2008",
-        "劇情",
-        "奇幻"
-      ],
-      "category": "animeMovies",
-      "elo": 1434.9498978511763,
-      "games": 3,
-      "exported_score": 7.2
-    },
-    {
       "title": "鈴芽之旅",
       "score": 7.0,
       "note": "跟天氣之子平分秋色，算是不會到太失望，但也沒有很驚豔的一部作品",
@@ -7212,6 +7227,20 @@
       "category": "animeMovies",
       "elo": 1399.1081246416575,
       "games": 13,
+      "exported_score": 7.0
+    },
+    {
+      "title": "蠟筆小新：風起雲湧 壯烈！戰國大會戰",
+      "score": 7.0,
+      "note": "稍微普通，沒什麼印象的一部",
+      "poster": "./img/movie/蠟筆小新：風起雲湧 壯烈！戰國大會戰.webp",
+      "tags": [
+        "2002",
+        "蠟筆小新"
+      ],
+      "category": "animeMovies",
+      "elo": 1393.4784138963553,
+      "games": 3,
       "exported_score": 7.0
     },
     {
@@ -7241,20 +7270,6 @@
       "elo": 1381.6846227936378,
       "games": 13,
       "exported_score": 6.9
-    },
-    {
-      "title": "蠟筆小新：風起雲湧 壯烈！戰國大會戰",
-      "score": 7.0,
-      "note": "稍微普通，沒什麼印象的一部",
-      "poster": "./img/movie/蠟筆小新：風起雲湧 壯烈！戰國大會戰.webp",
-      "tags": [
-        "2002",
-        "蠟筆小新"
-      ],
-      "category": "animeMovies",
-      "elo": 1393.4784138963553,
-      "games": 3,
-      "exported_score": 7.0
     },
     {
       "title": "蠟筆小新：時空大冒險",
@@ -7327,8 +7342,8 @@
       "exported_score": 6.3
     }
   ],
-  "match_count": 3545,
+  "match_count": 3612,
   "dirty": false,
   "focus_top": 50,
-  "quick": true
+  "quick": false
 }

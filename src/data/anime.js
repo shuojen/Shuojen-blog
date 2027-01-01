@@ -70,7 +70,7 @@ export const animeList = [
   { title: "孤獨搖滾", note: "樂團作品，滿有意思的，I 人看的會很開心", poster: "./img/anime/孤獨搖滾.webp", tier: "A" , tags: ["校園","樂團"]},
   { title: "MyGO!!!!!", note: "迷因作品，吵架比組團多", poster: "./img/anime/MyGO.webp", tier: "A" , tags: ["樂團","劇情"]},
   { title: "薰香花朵凜然綻放", note: "角色比較不鮮明一點，有點太溫和太夢幻了", poster: "./img/anime/薰香花朵凜然綻放.webp", tier: "A" , tags: ["校園","戀愛"]},
-  { title: "平屋慢生活", note: "可愛的日常生活作品，暖暖的好看", poster: "./img/anime/平屋慢生活.webp", tier: "A" , tags: ["日常", "治癒"]},
+  { title: "平屋慢生活", note: "可愛的日常生活作品，暖暖的好看", poster: "./img/anime/平屋慢生活.webp", tier: "S" , tags: ["日常", "治癒"]},
   { title: "怪獸八號", note: "還滿不錯的但是有點後繼無力", poster: "./img/anime/怪獸八號.webp", tier: "A" , tags: ["戰鬥","奇幻","棄坑"]},
   { title: "網球王子", note: "童年回憶，經典裝逼運動作品，新的聽說一堆超能力我就沒看了", poster: "./img/anime/網球王子.webp", tier: "A" , tags: ["運動", "熱血", "經典"]},
   { title: "雞鬥士", note: "很有創意，滿白痴的一部作品，但沒有想繼續看下去的動力", poster: "./img/anime/雞鬥士.webp", tier: "A" , tags: ["搞笑","戰鬥","棄坑"]},
