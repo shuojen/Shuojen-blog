@@ -276,6 +276,11 @@
   },
   {
     "artist": "MC HotDog 熱狗",
+    "album": "差不多先生",
+    "filename": "MC HotDog 熱狗 - 差不多先生.jpg"
+  },
+  {
+    "artist": "MC HotDog 熱狗",
     "album": "廢物",
     "filename": "MC HotDog 熱狗 - 廢物.jpg"
   },
@@ -288,11 +293,6 @@
     "artist": "MC HotDog 熱狗",
     "album": "髒藝術家",
     "filename": "MC HotDog 熱狗 - 髒藝術家.jpg"
-  },
-  {
-    "artist": "MC Hotdog 熱狗",
-    "album": "差不多先生",
-    "filename": "MC Hotdog 熱狗 - 差不多先生.jpg"
   },
   {
     "artist": "Maria João Pires",
@@ -348,6 +348,11 @@
     "artist": "Nat King Cole",
     "album": "The Very Best Of Nat King Cole",
     "filename": "Nat King Cole - The Very Best Of Nat King Cole.jpg"
+  },
+  {
+    "artist": "Nicolas Horvath",
+    "album": "Studio Ghibli Piano Collection",
+    "filename": "Nicolas Horvath - Studio Ghibli Piano Collection.jpg"
   },
   {
     "artist": "Phoenix/Gaga",
@@ -545,9 +550,9 @@
     "filename": "りりあ - 軌跡.jpg"
   },
   {
-    "artist": "久石譲",
+    "artist": "久石讓",
     "album": "Symphonic Suite “Princess Mononoke\" 2021",
-    "filename": "久石譲 - Symphonic Suite “Princess Mononoke_ 2021.jpg"
+    "filename": "久石讓 - Symphonic Suite “Princess Mononoke_ 2021.jpg"
   },
   {
     "artist": "五月天",
@@ -820,9 +825,9 @@
     "filename": "梁詠琪 - 給自己的情歌.jpg"
   },
   {
-    "artist": "楊乃文 Naiwen Yang",
+    "artist": "楊乃文",
     "album": "Flow",
-    "filename": "楊乃文 Naiwen Yang - Flow.jpg"
+    "filename": "楊乃文 - Flow.jpg"
   },
   {
     "artist": "楊宗緯",
@@ -848,6 +853,16 @@
     "artist": "澤野弘之",
     "album": "86-エイティシックス- ORIGINAL SOUNDTRACK",
     "filename": "澤野弘之 - 86-エイティシックス- ORIGINAL SOUNDTRACK.jpg"
+  },
+  {
+    "artist": "牛尾憲輔",
+    "album": "CHAINSAW MAN - THE MOVIE: REZE ARC (Original Motion Picture Soundtrack)",
+    "filename": "牛尾憲輔 - CHAINSAW MAN - THE MOVIE_ REZE ARC (Original Motion Picture Soundtrack).jpg"
+  },
+  {
+    "artist": "牛尾憲輔",
+    "album": "映画 聲の形 オリジナル・サウンドトラック a shape of light",
+    "filename": "牛尾憲輔 - 映画 聲の形 オリジナル・サウンドトラック a shape of light.jpg"
   },
   {
     "artist": "王傑",
