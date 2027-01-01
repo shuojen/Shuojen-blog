@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import Link from '@docusaurus/Link';
 import ChristmasGarland, { ChristmasSpacer, useChristmasSeason } from '@site/src/components/ChristmasGarland';
+import StackGame from '@site/src/components/StackGame';
 
 export default function Home() {
-  const { siteConfig: { baseUrl } } = useDocusaurusContext();
-  
-  // 聖誕季（12/1～1/6）：改成掛在聖誕掛飾下面的英文歡迎字（不用打字機效果、不加顏文字）
+  // 聖誕季（12/1～1/6，開關在 src/config/home.json）：改成掛在聖誕掛飾下面的英文歡迎字（不用打字機效果、不加顏文字）
   const christmas = useChristmasSeason();
 
   // 打字機動畫 State
@@ -87,33 +84,6 @@ export default function Home() {
             50% { opacity: 0; }
           }
 
-          .gallery-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            flex: 1;
-            max-height: 65vh;
-          }
-
-          .gallery-image {
-            max-width: 85vw;
-            max-height: 55vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
-            transform: scale(1.3);
-            transform-origin: center center;
-            cursor: pointer;
-            transition: transform 0.2s ease-in-out;
-          }
-
-          .gallery-image:hover {
-            transform: scale(1.38);
-          }
-
           @media (max-width: 768px) {
             .gallery-wrapper {
               padding: 20px 8px;
@@ -127,14 +97,6 @@ export default function Home() {
               font-size: clamp(0.75rem, 4.2vw, 1.2rem);
               white-space: nowrap;
             }
-            .gallery-image {
-              max-width: 90vw;
-              max-height: 45vh;
-              transform: scale(1.1);
-            }
-            .gallery-image:hover {
-              transform: scale(1.15);
-            }
           }
         `}} />
 
@@ -145,19 +107,7 @@ export default function Home() {
           <div className="gallery-sidebar">{title}</div>
         )}
 
-        <div className="gallery-content">
-          <Link to="/about">
-            <img 
-              src={baseUrl + 'img/knight_5x.webp'}
-              alt="Knight GIF"
-              width={360}
-              height={360}
-              fetchPriority="high"
-              className="gallery-image"
-              onDragStart={(e) => e.preventDefault()}
-            />
-          </Link>
-        </div>
+        <StackGame />
 
         {christmas && <ChristmasSpacer />}
       </main>

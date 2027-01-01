@@ -18,6 +18,7 @@ const STAGE_PATHS = [
   'photoblog',
   'docs',
   'src',
+  'functions',
   'static',
   'scripts',
   'plugins',

@@ -1,8 +1,10 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import homeConfig from '@site/src/config/home.json';
 
 /**
  * 首頁的聖誕節掛飾：毛球串、暖黃小燈、夾子吊著的不織布吊飾，下面沿弧線掛著一行英文草寫的歡迎字（Pacifico 字型）。
  * 從左到右掛滿整個畫面：寬度越寬，下垂的弧線就越多段（每段約 500 單位寬）。
+ * 開關在 src/config/home.json 的 christmas：false 完全不顯示；true 則每年聖誕季自動出現。
  * 只在 12/1～1/6 顯示（以讀者的電腦日期為準，所以在瀏覽器端才判斷，見 useChristmasSeason）。
  */
 
@@ -186,16 +188,16 @@ function isChristmasSeason(date) {
   return m === 11 || (m === 0 && date.getDate() <= 6);
 }
 
-/** 現在是不是聖誕季。伺服器端產生頁面時一律是 false，到了瀏覽器才依當天日期判斷。 */
+/** 要不要顯示聖誕主題：開關有開，而且現在是聖誕季。伺服器端產生頁面時一律是 false，到了瀏覽器才依當天日期判斷。 */
 export function useChristmasSeason() {
   const [season, setSeason] = useState(false);
   useEffect(() => {
-    setSeason(isChristmasSeason(new Date()));
+    setSeason(homeConfig.christmas && isChristmasSeason(new Date()));
   }, []);
   return season;
 }
 
-/** 放在首頁內容最後：和掛飾的 margin-bottom: auto 平分剩下的高度，讓騎士維持在中間 */
+/** 放在首頁內容最後：和掛飾的 margin-bottom: auto 平分剩下的高度，讓遊戲維持在中間 */
 export function ChristmasSpacer() {
   return <div className="xmas-spacer" />;
 }

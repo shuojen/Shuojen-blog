@@ -12,7 +12,7 @@ rss_date: '2026-11-08T02:07:45+08:00'
 import BirthdayAnimation from '@site/src/components/BirthdayAnimation/BirthdayAnimation';
 
 ## 樂樂人生
-今天看到[〈2026, 07, Nov&部落格觀察〉](https://ordinarykuma.bearblog.dev/2026-07-11/)，提到[「樂樂人生」](https://lelelife.bearblog.dev/)的部落格改網址了。我大約在前幾個禮拜注意到這件事，但是一直查不到轉到哪個網址。還好這篇文章幫我解惑，感謝 ordinarykuma，又可以看可愛的[狗狗](https://lelelife.bearblog.dev/1257/)了！
+今天看到[〈2026, 07, Nov&部落格觀察〉](https://ordinarykuma.bearblog.dev/2026-07-11/)，提到[「樂樂人生」](https://lelelife.blog/)的部落格改網址了。我大約在前幾個禮拜注意到這件事，但是一直查不到轉到哪個網址。還好這篇文章幫我解惑，感謝 ordinarykuma，又可以看可愛的[狗狗](https://lelelife.blog/1257/)了！
 
 {/* truncate */}
 
