@@ -81,19 +81,21 @@ export default function StackGame() {
 
   useEffect(() => {
     let alive = true;
-    const requestTicket = () => {
+    const requestTicket = (drop) => {
       if (!boardsRef.current) return Promise.resolve(null);
-      return call({ action: 'start' }).then((t) => ({ ...t, at: Date.now() })).catch(() => null);
+      return call({ action: 'start', drop }).then((t) => ({ ...t, at: Date.now() })).catch(() => null);
     };
 
     const game = createGame(canvasRef.current, {
       onMode: (m) => alive && setMode(m),
       // 題目（seed）由伺服器出；1.5 秒內要不到就自己出題，照玩但不能登記
       async getSeed() {
+        const dropped = ticketRef.current?.id; // 玩到一半重來：請伺服器刪掉放棄的那局
+        ticketRef.current = null;
         let ticket = nextRef.current && (await Promise.race([nextRef.current, new Promise((r) => { setTimeout(r, 1500, null); })]));
         nextRef.current = null;
         if (!ticket || Date.now() - ticket.at > TICKET_TTL) {
-          ticket = await Promise.race([requestTicket(), new Promise((r) => { setTimeout(r, 1500, null); })]);
+          ticket = await Promise.race([requestTicket(dropped), new Promise((r) => { setTimeout(r, 1500, null); })]);
         }
         ticketRef.current = ticket;
         return ticket ? ticket.seed : Math.floor(Math.random() * 4294967296);
@@ -101,6 +103,7 @@ export default function StackGame() {
       onOver(r) {
         if (!alive) return;
         const ticket = ticketRef.current;
+        ticketRef.current = null;
         const rival = (boardsRef.current?.week || []).filter((x) => x.score > r.score).pop();
         setResult({ ...r, rival });
         setMessage('');
@@ -173,8 +176,21 @@ export default function StackGame() {
   return (
     <section className={styles.wrap} aria-label="小遊戲：疊塔">
       <div className={styles.bar}>
-        <span>疊塔</span>
-        <button type="button" onClick={toggleSound} aria-pressed={sound}>音效：{sound ? '開' : '關'}</button>
+        <button type="button" className={styles.icon} onClick={() => gameRef.current?.restart()} aria-label="重來一局" title="重來一局">
+          {/* Lucide 的 rotate-ccw */}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+        <button type="button" className={styles.icon} onClick={toggleSound} aria-label={sound ? '關閉音效' : '開啟音效'} title={sound ? '關閉音效' : '開啟音效'}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />
+            {sound
+              ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+              : <path d="m16 9 6 6M22 9l-6 6" />}
+          </svg>
+        </button>
       </div>
 
       <div className={styles.screen}>
@@ -186,14 +202,6 @@ export default function StackGame() {
           role="button"
           aria-label="疊塔遊戲，點一下或按空白鍵放下方塊"
         />
-        {mode === 'demo' && (
-          <div className={styles.panel}>
-            <strong>疊塔</strong>
-            <p>點一下，把方塊放下</p>
-            <p>疊得越準，分數越高</p>
-            <p className={styles.go}>點一下開始</p>
-          </div>
-        )}
         {mode === 'over' && result && (
           <div className={styles.panel} role="status">
             <strong>{result.score.toLocaleString()} 分</strong>

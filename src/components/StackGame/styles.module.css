@@ -34,7 +34,23 @@
 .bar button {
   border: 0;
   padding: 4px 0;
-  font-size: 0.8rem;
+}
+
+/* 圖示對齊畫面左右邊緣，但可以點的範圍留到 40px */
+.bar .icon {
+  display: flex;
+  align-items: center;
+  width: 40px;
+  opacity: 0.6;
+}
+
+.bar .icon:hover {
+  background: none;
+  opacity: 1;
+}
+
+.bar .icon:last-child {
+  justify-content: flex-end;
 }
 
 .screen {

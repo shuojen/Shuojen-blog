@@ -213,6 +213,12 @@ export function createGame(canvas, { getSeed, onMode, onOver }) {
   draw();
 
   return {
+    // 隨時重來一局；焦點還給遊戲畫面，接著按空白鍵才是放方塊
+    restart() {
+      if (mode === 'wait') return;
+      canvas.focus({ preventScroll: true });
+      start();
+    },
     setSound(on) {
       sound = on;
       if (!on) return;

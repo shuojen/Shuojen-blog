@@ -3,7 +3,7 @@
 // 沒綁資料庫時回 503，前端就不顯示排行榜，遊戲照玩。
 //
 //   GET                                      → { week, all, recent }
-//   POST { action: 'start' }                 → { id, seed }        伺服器出題
+//   POST { action: 'start', drop }           → { id, seed }        伺服器出題（drop：放棄的那局 id，可省略）
 //   POST { action: 'finish', game, log }     → 三個榜              重播整局，分數由這裡算
 //   POST { action: 'name', game, name, url } → 三個榜 + rank       登記名字
 //
@@ -46,11 +46,13 @@ async function boards(db, now) {
   return { week: week.results, all: all.results, recent: recent.results };
 }
 
-async function start(db, request, now) {
+async function start(db, request, body, now) {
   const ip = request.headers.get('CF-Connecting-IP') || '';
   // 順手清掉：放著沒玩完的（連同 IP）、30 天前沒登記名字的
   await db.prepare('DELETE FROM stack_games WHERE (ended IS NULL AND created < ?) OR (name IS NULL AND ended < ?)')
     .bind(now - 3 * HOUR, now - 30 * DAY).run();
+  // 玩到一半按 Restart：刪掉放棄的那局，才不會累積到上限
+  if (body.drop) await db.prepare('DELETE FROM stack_games WHERE id = ? AND ended IS NULL').bind(String(body.drop)).run();
   const open = await db.prepare('SELECT COUNT(*) AS n FROM stack_games WHERE ended IS NULL AND ip = ?').bind(ip).first('n');
   if (open >= MAX_OPEN) return fail('busy', 429);
   const id = crypto.randomUUID();
@@ -103,7 +105,7 @@ async function handle(db, request) {
   if (text.length > 24000) return fail('size', 413);
   let body;
   try { body = JSON.parse(text); } catch { return fail('json'); }
-  if (body?.action === 'start') return start(db, request, now);
+  if (body?.action === 'start') return start(db, request, body, now);
   if (body?.action === 'finish') return finish(db, request, body, now);
   if (body?.action === 'name') return register(db, body, now);
   return fail('action');
